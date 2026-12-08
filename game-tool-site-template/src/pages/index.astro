@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolCards from '../components/ToolCards.astro';
+import { COPY } from '../config/copy';
+import { TOOLS } from '../config/tools';
+import { COLLECTIONS } from '../data/collections';
+import { collectionHref } from '../lib/catalog';
+---
+<BaseLayout>
+  <section class="home-hero">
+    <div class="container">
+      <p class="eyebrow">{COPY.home.eyebrow}</p>
+      <h1>{COPY.home.title}</h1>
+      <p class="home-lede">{COPY.home.lede}</p>
+      <div class="section-head home-tool-heading">
+        <h2>{COPY.home.toolsTitle}</h2>
+        <a href="/tools/">{COPY.home.allTools}</a>
+      </div>
+      <ToolCards tools={TOOLS} />
+    </div>
+  </section>
+  <div class="container home-body">
+    <section>
+      <div class="section-head">
+        <h2>{COPY.home.databaseTitle}</h2>
+        <a href="/database/">{COPY.home.allCollections}</a>
+      </div>
+      <div class="collection-grid">
+        {COLLECTIONS.map((collection) => (
+          <a class="collection-link" href={collectionHref(collection.slug)}>
+            <h3>{collection.title}</h3>
+            <p>{collection.description}</p>
+            <span>{COPY.ui.entries(collection.entries.length)} →</span>
+          </a>
+        ))}
+      </div>
+      {COLLECTIONS.length === 0 && <p>{COPY.database.empty}</p>}
+    </section>
+    <p class="data-note">{COPY.home.note} <a href="/about-data/">{COPY.ui.methodLink} →</a></p>
+  </div>
+</BaseLayout>

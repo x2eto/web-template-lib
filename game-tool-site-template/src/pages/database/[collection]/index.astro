@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import DataTable from '../../../components/DataTable.astro';
+import { COPY } from '../../../config/copy';
+import { COLLECTIONS } from '../../../data/collections';
+
+export function getStaticPaths() {
+  return COLLECTIONS.map((collection) => ({ params: { collection: collection.slug }, props: { collection } }));
+}
+const { collection } = Astro.props;
+---
+<BaseLayout title={collection.title} description={collection.description} active="/database/">
+  <PageHeader title={collection.title} description={collection.description}
+    crumbs={[{ label: COPY.ui.home, href: '/' }, { label: COPY.ui.database, href: '/database/' }, { label: collection.title }]}
+    meta={[COPY.ui.entries(collection.entries.length), COPY.ui.updated]} />
+  <div class="container">
+    <DataTable collection={collection} />
+    <p class="data-note">{COPY.database.sampleNote}</p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,504 @@
+---
+import { calculateMaterials, formatQuantity } from '../lib/crafting';
+import type { Recipe } from '../lib/crafting';
+import { CRAFTING_COPY, MAX_QUANTITY_LABEL } from '../modules/crafting/copy';
+
+interface Props {
+  /** 配方列表，组件只依赖 Recipe 的计算字段 */
+  recipes: Recipe[];
+  /** 表单 id 前缀，同一页放多个计算器时区分 */
+  uid?: string;
+}
+
+const { recipes = [], uid = 'materials' } = Astro.props;
+const copy = CRAFTING_COPY;
+
+/** station / description 是资料展示字段，组件按可选处理，不参与计算 */
+type RecipeView = Recipe & { station?: string; description?: string };
+
+const initialRecipe = recipes[0] as RecipeView | undefined;
+const initialTarget = 1;
+const initialResult = initialRecipe ? calculateMaterials(initialRecipe, initialTarget, {}) : null;
+
+const recipeSelectId = `${uid}-recipe`;
+const targetInputId = `${uid}-target`;
+const targetHintId = `${uid}-target-hint`;
+const targetErrorId = `${uid}-target-error`;
+
+/** 只序列化组件需要的字段；转义 '<' 防止 JSON 里出现 </script> 提前闭合 */
+const clientData = JSON.stringify({
+  recipes: recipes.map((recipe) => {
+    const view = recipe as RecipeView;
+    return {
+      id: recipe.id,
+      name: recipe.name,
+      outputQuantity: recipe.outputQuantity,
+      ingredients: recipe.ingredients.map(({ id, name, quantity }) => ({ id, name, quantity })),
+      station: view.station ?? '',
+      description: view.description ?? ''
+    };
+  })
+}).replace(/</g, '\\u003c');
+
+const stationText = initialRecipe?.station?.trim() ? `${copy.stationLabel}: ${initialRecipe.station}` : '';
+const descriptionText = initialRecipe?.description?.trim() ?? '';
+---
+
+<div class="calc" id={uid} data-materials-calculator>
+  {initialRecipe && initialResult ? (
+    <>
+      <div class="calc-inputs calc-inputs--two">
+        <div class="field">
+          <label for={recipeSelectId}>{copy.recipeLabel}</label>
+          <select id={recipeSelectId} data-role="recipe">
+            {recipes.map((recipe) => (
+              <option value={recipe.id}>{recipe.name}</option>
+            ))}
+          </select>
+          <div class="hint">{copy.recipeHint}</div>
+        </div>
+        <div class="field">
+          <label for={targetInputId}>{copy.targetLabel}</label>
+          <input
+            id={targetInputId}
+            data-role="target"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            value={String(initialTarget)}
+            aria-describedby={`${targetHintId} ${targetErrorId}`}
+            aria-invalid="false"
+          />
+          <div class="hint" id={targetHintId}>{copy.targetHint(MAX_QUANTITY_LABEL)}</div>
+          <p class="field-error" id={targetErrorId} data-role="target-error" hidden></p>
+        </div>
+      </div>
+
+      <div class="calc-block materials-recipe" data-role="recipe-info" hidden={!stationText && !descriptionText}>
+        <p class="materials-station" data-role="station">{stationText}</p>
+        <p class="materials-description" data-role="description">{descriptionText}</p>
+      </div>
+
+      <div class="calc-block">
+        <div class="calc-block-head">
+          <h2>{copy.inventoryTitle}</h2>
+          <p>{copy.inventoryNote}</p>
+        </div>
+        <p class="materials-reset" data-role="reset" role="status" hidden>{copy.resetNotice}</p>
+        <div class="materials-inventory" data-role="inventory">
+          {initialRecipe.ingredients.map((ingredient) => {
+            const fieldId = `${uid}-own-${ingredient.id}`;
+            const errorId = `${fieldId}-error`;
+            return (
+              <div class="field">
+                <label for={fieldId}>{ingredient.name}</label>
+                <input
+                  id={fieldId}
+                  data-role="owned"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  value="0"
+                  aria-describedby={errorId}
+                  aria-invalid="false"
+                />
+                <p class="field-error" id={errorId} hidden></p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div class="materials-alert" data-role="alert" role="alert" hidden></div>
+
+      <div data-role="results" aria-live="polite">
+        <div class="calc-output">
+          <div class="calc-primary">
+            <p class="calc-eyebrow">{copy.batchesEyebrow}</p>
+            <p class="calc-value" data-role="batches">{formatQuantity(initialResult.batches)}</p>
+            <p class="calc-sub" data-role="batches-sub">
+              {copy.batchesSub(formatQuantity(initialRecipe.outputQuantity), formatQuantity(initialTarget))}
+            </p>
+          </div>
+          <div class="calc-compare">
+            <table>
+              <tbody>
+                <tr>
+                  <th scope="row">{copy.summary.target}</th>
+                  <td data-role="summary-target">{formatQuantity(initialTarget)}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{copy.summary.produced}</th>
+                  <td data-role="summary-produced">{formatQuantity(initialResult.produced)}</td>
+                </tr>
+                <tr>
+                  <th scope="row">{copy.summary.surplus}</th>
+                  <td data-role="summary-surplus">{formatQuantity(initialResult.surplus)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="materials-results">
+          <div class="table-wrap">
+            <div class="table-caption">{copy.resultsTitle}</div>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{copy.columns.material}</th>
+                  <th scope="col" class="num">{copy.columns.perBatch}</th>
+                  <th scope="col" class="num">{copy.columns.required}</th>
+                  <th scope="col" class="num">{copy.columns.owned}</th>
+                  <th scope="col" class="num">{copy.columns.shortage}</th>
+                </tr>
+              </thead>
+              <tbody data-role="rows">
+                {initialResult.materials.map((material) => (
+                  <tr>
+                    <td>{material.name}</td>
+                    <td class="num">
+                      {formatQuantity(
+                        initialRecipe.ingredients.find((ingredient) => ingredient.id === material.id)?.quantity ?? 0
+                      )}
+                    </td>
+                    <td class="num">{formatQuantity(material.required)}</td>
+                    <td class="num">{formatQuantity(material.owned)}</td>
+                    <td class="num">{formatQuantity(material.shortage)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-block">
+        <div class="calc-block-head">
+          <h2>{copy.boundaries.title}</h2>
+        </div>
+        <ul class="materials-notes">
+          {copy.boundaries.items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <p class="calc-foot">{copy.foot}</p>
+
+      <script type="application/json" data-role="data" set:html={clientData} />
+    </>
+  ) : (
+    <div class="calc-block">
+      <p class="materials-empty">{copy.emptyState}</p>
+    </div>
+  )}
+</div>
+
+<script>
+  import { calculateMaterials, formatQuantity, parseQuantity } from '../lib/crafting';
+  import type { Recipe } from '../lib/crafting';
+  import { CRAFTING_COPY, quantityErrorMessage } from '../modules/crafting/copy';
+
+  interface RecipeData extends Recipe {
+    station?: string;
+    description?: string;
+  }
+
+  interface OwnedField {
+    name: string;
+    input: HTMLInputElement;
+    error: HTMLElement;
+    requiredCell: HTMLElement;
+    ownedCell: HTMLElement;
+    shortageCell: HTMLElement;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-materials-calculator]').forEach((root) => {
+    const dataEl = root.querySelector<HTMLScriptElement>('script[data-role="data"]');
+    if (!dataEl?.textContent) return;
+
+    const { recipes } = JSON.parse(dataEl.textContent) as { recipes: RecipeData[] };
+
+    const select = root.querySelector<HTMLSelectElement>('[data-role="recipe"]');
+    const targetInput = root.querySelector<HTMLInputElement>('[data-role="target"]');
+    const targetError = root.querySelector<HTMLElement>('[data-role="target-error"]');
+    const inventoryEl = root.querySelector<HTMLElement>('[data-role="inventory"]');
+    const rowsEl = root.querySelector<HTMLElement>('[data-role="rows"]');
+    const alertEl = root.querySelector<HTMLElement>('[data-role="alert"]');
+    const resultsEl = root.querySelector<HTMLElement>('[data-role="results"]');
+    if (!select || !targetInput || !targetError || !inventoryEl || !rowsEl || !alertEl || !resultsEl) return;
+
+    const resetEl = root.querySelector<HTMLElement>('[data-role="reset"]');
+    const infoEl = root.querySelector<HTMLElement>('[data-role="recipe-info"]');
+    const stationEl = root.querySelector<HTMLElement>('[data-role="station"]');
+    const descriptionEl = root.querySelector<HTMLElement>('[data-role="description"]');
+    const batchesEl = root.querySelector<HTMLElement>('[data-role="batches"]');
+    const batchesSubEl = root.querySelector<HTMLElement>('[data-role="batches-sub"]');
+    const summaryTargetEl = root.querySelector<HTMLElement>('[data-role="summary-target"]');
+    const summaryProducedEl = root.querySelector<HTMLElement>('[data-role="summary-produced"]');
+    const summarySurplusEl = root.querySelector<HTMLElement>('[data-role="summary-surplus"]');
+
+    const ownedFields = new Map<string, OwnedField>();
+    let current = recipes[0];
+
+    const numberCell = (text: string) => {
+      const cell = document.createElement('td');
+      cell.className = 'num';
+      cell.textContent = text;
+      return cell;
+    };
+
+    const setFieldError = (input: HTMLInputElement, errorEl: HTMLElement, message: string | null) => {
+      errorEl.textContent = message ?? '';
+      errorEl.hidden = !message;
+      input.setAttribute('aria-invalid', message ? 'true' : 'false');
+    };
+
+    const showAlert = (messages: string[]) => {
+      const title = document.createElement('p');
+      title.className = 'materials-alert-title';
+      title.textContent = CRAFTING_COPY.alertTitle;
+      const list = document.createElement('ul');
+      for (const message of messages) {
+        const item = document.createElement('li');
+        item.textContent = message;
+        list.append(item);
+      }
+      alertEl.replaceChildren(title, list);
+      alertEl.hidden = false;
+    };
+
+    const updateInfo = (recipe: RecipeData) => {
+      if (!infoEl) return;
+      const station = typeof recipe.station === 'string' ? recipe.station.trim() : '';
+      const description = typeof recipe.description === 'string' ? recipe.description.trim() : '';
+      if (stationEl) stationEl.textContent = station ? `${CRAFTING_COPY.stationLabel}: ${station}` : '';
+      if (descriptionEl) descriptionEl.textContent = description;
+      infoEl.hidden = !station && !description;
+    };
+
+    /** 只在换配方时重建库存输入，之后的输入事件只改结果文字，焦点不会丢失 */
+    const build = (recipe: RecipeData) => {
+      ownedFields.clear();
+      inventoryEl.replaceChildren();
+      rowsEl.replaceChildren();
+
+      for (const ingredient of recipe.ingredients) {
+        const fieldId = `${root.id}-own-${ingredient.id}`;
+        const errorId = `${fieldId}-error`;
+
+        const field = document.createElement('div');
+        field.className = 'field';
+        const label = document.createElement('label');
+        label.htmlFor = fieldId;
+        label.textContent = ingredient.name;
+        const input = document.createElement('input');
+        input.id = fieldId;
+        input.type = 'text';
+        input.inputMode = 'numeric';
+        input.autocomplete = 'off';
+        input.value = '0';
+        input.setAttribute('aria-describedby', errorId);
+        input.setAttribute('aria-invalid', 'false');
+        const error = document.createElement('p');
+        error.className = 'field-error';
+        error.id = errorId;
+        error.hidden = true;
+        field.append(label, input, error);
+        inventoryEl.append(field);
+
+        const row = document.createElement('tr');
+        const nameCell = document.createElement('td');
+        nameCell.textContent = ingredient.name;
+        const requiredCell = numberCell('0');
+        const ownedCell = numberCell('0');
+        const shortageCell = numberCell('0');
+        row.append(
+          nameCell,
+          numberCell(formatQuantity(ingredient.quantity)),
+          requiredCell,
+          ownedCell,
+          shortageCell
+        );
+        rowsEl.append(row);
+
+        ownedFields.set(ingredient.id, {
+          name: ingredient.name,
+          input,
+          error,
+          requiredCell,
+          ownedCell,
+          shortageCell
+        });
+        input.addEventListener('input', render);
+      }
+    };
+
+    const render = () => {
+      const messages: string[] = [];
+
+      const target = parseQuantity(targetInput.value);
+      if (target.ok) {
+        setFieldError(targetInput, targetError, null);
+      } else {
+        const message = quantityErrorMessage(target.error, CRAFTING_COPY.targetLabel);
+        setFieldError(targetInput, targetError, message);
+        messages.push(message);
+      }
+
+      const inventory: Record<string, number> = {};
+      for (const [id, field] of ownedFields) {
+        const owned = parseQuantity(field.input.value);
+        if (owned.ok) {
+          inventory[id] = owned.value;
+          setFieldError(field.input, field.error, null);
+        } else {
+          const message = quantityErrorMessage(owned.error, CRAFTING_COPY.ownedLabel(field.name));
+          setFieldError(field.input, field.error, message);
+          messages.push(message);
+        }
+      }
+
+      // 任一输入非法：提示错误并隐藏旧结果，绝不展示上一次算出的数字
+      if (!target.ok || messages.length > 0) {
+        showAlert(messages);
+        resultsEl.hidden = true;
+        return;
+      }
+
+      const result = calculateMaterials(current, target.value, inventory);
+      alertEl.replaceChildren();
+      alertEl.hidden = true;
+      resultsEl.hidden = false;
+
+      if (batchesEl) batchesEl.textContent = formatQuantity(result.batches);
+      if (batchesSubEl) {
+        batchesSubEl.textContent = CRAFTING_COPY.batchesSub(
+          formatQuantity(current.outputQuantity),
+          formatQuantity(target.value)
+        );
+      }
+      if (summaryTargetEl) summaryTargetEl.textContent = formatQuantity(target.value);
+      if (summaryProducedEl) summaryProducedEl.textContent = formatQuantity(result.produced);
+      if (summarySurplusEl) summarySurplusEl.textContent = formatQuantity(result.surplus);
+
+      for (const material of result.materials) {
+        const field = ownedFields.get(material.id);
+        if (!field) continue;
+        field.requiredCell.textContent = formatQuantity(material.required);
+        field.ownedCell.textContent = formatQuantity(material.owned);
+        field.shortageCell.textContent = formatQuantity(material.shortage);
+      }
+    };
+
+    select.addEventListener('change', () => {
+      const next = recipes.find((recipe) => recipe.id === select.value);
+      if (!next || next.id === current.id) return;
+      current = next;
+      build(current);
+      updateInfo(current);
+      if (resetEl) resetEl.hidden = false;
+      render();
+    });
+    targetInput.addEventListener('input', render);
+
+    // URL ?recipe=id 预选；未知 id 直接忽略，退回 SSR 默认的首个配方
+    const param = new URLSearchParams(window.location.search).get('recipe');
+    const initial = (param ? recipes.find((recipe) => recipe.id === param) : undefined) ?? recipes[0];
+    current = initial;
+    select.value = initial.id;
+    build(current);
+    updateInfo(current);
+    render();
+  });
+</script>
+
+<style>
+  .materials-inventory {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+    gap: 16px;
+  }
+
+  /* 动态创建的节点拿不到 scoped 属性，所以子选择器走 :global()，外层仍限定在本组件 */
+  .materials-inventory :global(.field) { min-width: 0; }
+
+  .calc :global(.field-error) {
+    margin: 5px 0 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--note-strong);
+  }
+
+  .calc :global(input[aria-invalid='true']) {
+    border-color: var(--note-border);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--note-border) 22%, transparent);
+  }
+
+  .materials-recipe :global(.materials-station) {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+  }
+
+  .materials-recipe :global(.materials-description) {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .materials-reset {
+    margin: 0 0 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--note-strong);
+  }
+
+  .materials-alert {
+    padding: 14px 22px;
+    border-bottom: 1px solid var(--border);
+    border-left: 3px solid var(--note-border);
+    background: var(--note-bg);
+    color: var(--note-strong);
+    font-size: 13px;
+  }
+
+  .materials-alert :global(.materials-alert-title) {
+    margin: 0 0 6px;
+    font-weight: 700;
+  }
+
+  .materials-alert :global(ul) {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .materials-results {
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .materials-notes {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .materials-empty {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 760px) {
+    .materials-alert { padding: 12px 18px; }
+    .materials-results { padding: 18px; }
+  }
+</style>

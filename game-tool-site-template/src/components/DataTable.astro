@@ -1,0 +1,139 @@
+---
+import { COPY } from '../config/copy';
+import type { CatalogCollection } from '../data/types';
+import { entryHref, filterOptions, formatField } from '../lib/catalog';
+
+interface Props { collection: CatalogCollection; }
+const { collection } = Astro.props;
+const columns = collection.columns.map((key) => collection.fields.find((field) => field.key === key)!);
+const filters = collection.fields.filter((field) => field.filter);
+const uid = `catalog-${collection.slug}`;
+const sortFields = [{ key: 'name', label: COPY.table.name }, ...columns];
+---
+
+<div data-catalog-table>
+  <div class="data-toolbar">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      <label class="sr-only" for={`${uid}-search`}>{COPY.table.searchPlaceholder}</label>
+      <input id={`${uid}-search`} type="search" data-search-input placeholder={COPY.table.searchPlaceholder} autocomplete="off" />
+    </div>
+    {filters.map((field) => (
+      <Fragment>
+        <label class="sr-only" for={`${uid}-${field.key}`}>{field.label}</label>
+        <select class="toolbar-select" id={`${uid}-${field.key}`} data-filter={field.key}>
+          <option value="">{COPY.table.all(field.label)}</option>
+          {filterOptions(collection, field).map((option) => <option value={option.value}>{option.label}</option>)}
+        </select>
+      </Fragment>
+    ))}
+    <label class="sr-only" for={`${uid}-sort`}>{COPY.table.sort}</label>
+    <select class="toolbar-select" id={`${uid}-sort`} data-sort>
+      {sortFields.map((field) => (
+        <Fragment>
+          <option value={`${field.key}:asc`}>{field.label} · {COPY.table.ascending}</option>
+          <option value={`${field.key}:desc`}>{field.label} · {COPY.table.descending}</option>
+        </Fragment>
+      ))}
+    </select>
+    <button type="button" class="btn btn-ghost" data-reset>{COPY.table.reset}</button>
+  </div>
+  <p class="results-count catalog-count" data-count aria-live="polite">{COPY.table.count(collection.entries.length, collection.entries.length)}</p>
+  <div class="table-wrap" role="region" aria-label={collection.title} tabindex="0">
+    <table>
+      <thead><tr>
+        <th scope="col">{COPY.table.name}</th>
+        {columns.map((field) => <th scope="col" class:list={[['number', 'percent'].includes(field.format ?? '') && 'num']}>{field.label}</th>)}
+      </tr></thead>
+      <tbody>
+        {collection.entries.map((entry) => (
+          <tr data-entry data-name={entry.name} data-values={JSON.stringify(entry.values)} data-search={[entry.name, entry.summary, ...collection.fields.map((field) => formatField(entry.values[field.key], field.format))].join(' ').toLowerCase()}>
+            <td><a href={entryHref(collection.slug, entry.slug)}>{entry.name}</a></td>
+            {columns.map((field) => (
+              <td class:list={[['number', 'percent'].includes(field.format ?? '') && 'num']}>
+                {field.format === 'badge' && entry.values[field.key] !== undefined
+                  ? <span class="catalog-badge">{formatField(entry.values[field.key], field.format)}</span>
+                  : formatField(entry.values[field.key], field.format)}
+              </td>
+            ))}
+          </tr>
+        ))}
+        <tr class="empty-row" data-empty hidden={collection.entries.length > 0}><td colspan={columns.length + 1}>{collection.entries.length ? COPY.table.empty : COPY.table.noEntries}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  import { compareValues } from '../lib/catalog';
+  import { COPY } from '../config/copy';
+  import type { FieldValue } from '../data/types';
+
+  document.querySelectorAll<HTMLElement>('[data-catalog-table]').forEach((root) => {
+    const search = root.querySelector<HTMLInputElement>('[data-search-input]')!;
+    const filters = [...root.querySelectorAll<HTMLSelectElement>('[data-filter]')];
+    const sort = root.querySelector<HTMLSelectElement>('[data-sort]')!;
+    const tbody = root.querySelector('tbody')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const rows = [...root.querySelectorAll<HTMLTableRowElement>('[data-entry]')].map((element) => ({
+      element,
+      values: JSON.parse(element.dataset.values!) as Record<string, FieldValue>
+    }));
+    const apply = () => {
+      const term = search.value.trim().toLowerCase();
+      let visible = 0;
+      const [key, direction] = sort.value.split(':');
+      const ordered = [...rows].sort((a, b) => compareValues(
+        key === 'name' ? a.element.dataset.name : a.values[key],
+        key === 'name' ? b.element.dataset.name : b.values[key],
+        direction === 'desc'
+      ));
+      for (const row of ordered) {
+        const matches = row.element.dataset.search!.includes(term) && filters.every((select) => !select.value || String(row.values[select.dataset.filter!] ?? '') === select.value);
+        row.element.hidden = !matches;
+        if (matches) visible += 1;
+        tbody.append(row.element);
+      }
+      tbody.append(empty);
+      empty.hidden = visible !== 0;
+      count.textContent = COPY.table.count(visible, rows.length);
+    };
+    const readUrl = () => {
+      const params = new URLSearchParams(location.search);
+      search.value = params.get('q') ?? '';
+      for (const select of filters) {
+        const value = params.get(`f.${select.dataset.filter}`) ?? '';
+        select.value = [...select.options].some((option) => option.value === value) ? value : '';
+      }
+      const value = params.get('sort') ?? 'name:asc';
+      sort.value = [...sort.options].some((option) => option.value === value) ? value : 'name:asc';
+      apply();
+    };
+    const update = () => {
+      const url = new URL(location.href);
+      if (search.value.trim()) url.searchParams.set('q', search.value.trim());
+      else url.searchParams.delete('q');
+      for (const select of filters) {
+        const key = `f.${select.dataset.filter}`;
+        if (select.value) url.searchParams.set(key, select.value);
+        else url.searchParams.delete(key);
+      }
+      if (sort.value !== 'name:asc') url.searchParams.set('sort', sort.value);
+      else url.searchParams.delete('sort');
+      history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+      apply();
+    };
+    search.addEventListener('input', update);
+    [...filters, sort].forEach((select) => select.addEventListener('change', update));
+    root.querySelector('[data-reset]')!.addEventListener('click', () => {
+      search.value = '';
+      filters.forEach((select) => { select.value = ''; });
+      sort.value = 'name:asc';
+      update();
+      search.focus();
+    });
+    window.addEventListener('popstate', readUrl);
+    readUrl();
+  });
+</script>

@@ -1,0 +1,229 @@
+{
+  "common": {
+    "skipContent": "Skip to content",
+    "readMore": "Take a closer look",
+    "viewAll": "Explore all",
+    "backHome": "Back to home",
+    "language": "Language",
+    "switchLanguage": "Switch language",
+    "lightTheme": "Switch to light theme",
+    "darkTheme": "Switch to dark theme",
+    "demo": "Concept product",
+    "arrowLabel": "Open page"
+  },
+  "nav": {
+    "features": "Features",
+    "integrations": "Integrations",
+    "useCases": "Use cases",
+    "compare": "Compare",
+    "getStarted": "Get started",
+    "openMenu": "Open navigation",
+    "closeMenu": "Close navigation"
+  },
+  "home": {
+    "eyebrow": "A little less busywork. A lot more making.",
+    "titleFirst": "Your tools.",
+    "titleSecond": "One conversation.",
+    "description": "Meet {brand}, a calmer place to work with AI. Bring your files, tools, and next big idea together — then take the next step, on your terms.",
+    "primary": "Meet your workspace",
+    "secondary": "See how it works",
+    "heroNote": "A fictional product. A fully explorable template.",
+    "demoLabel": "A look inside {brand}",
+    "toolsTitle": "Your workflow, without the window hopping.",
+    "toolsNote": "Example connections, not live integrations.",
+    "toolFiles": "Local files",
+    "toolTerminal": "Terminal",
+    "toolWeb": "Web tools",
+    "toolCode": "Code editor",
+    "toolNotes": "Your notes",
+    "featuresEyebrow": "Room to do your best work",
+    "featuresTitle": "Less setup.\nMore follow-through.",
+    "featuresDescription": "Start with your context, shape a plan, and keep the decisions that matter in your hands.",
+    "featuresLink": "Explore the features",
+    "featureOneTitle": "A workspace that keeps the thread.",
+    "featureOneBody": "Files, notes, and decisions stay together. Pick up where you left off, not where your browser tabs left you.",
+    "featureTwoTitle": "From a request to a clear next step.",
+    "featureTwoBody": "Break a task into visible steps. Review the plan before anything moves forward.",
+    "featureThreeTitle": "You get the final say.",
+    "featureThreeBody": "See the proposed changes. Approve what makes sense. Keep the rest exactly as it is.",
+    "contextLabel": "Project context",
+    "contextFile": "Launch brief",
+    "contextNotes": "Design decisions",
+    "contextConnected": "In this conversation",
+    "workflowLabel": "A plan, not a black box",
+    "workflowFirst": "Read the brief",
+    "workflowSecond": "Draft the changes",
+    "workflowThird": "Ask for your review",
+    "reviewLabel": "Ready when you are",
+    "reviewFile": "homepage.tsx",
+    "reviewChange": "A clearer introduction",
+    "reviewStatus": "Waiting for your approval",
+    "principlesEyebrow": "Built around the way you think",
+    "principlesTitle": "An assistant. Not another thing to manage.",
+    "principleOneTitle": "Context comes first",
+    "principleOneBody": "Bring only the files and tools a task needs. Keep the scope understandable.",
+    "principleTwoTitle": "Progress stays visible",
+    "principleTwoBody": "Follow the plan, read the output, and see what still needs a decision.",
+    "principleThreeTitle": "People stay in control",
+    "principleThreeBody": "Review meaningful changes before they happen. Automation should feel considered.",
+    "scenariosEyebrow": "Make room for what matters",
+    "scenariosTitle": "Different work.\nThe same clear head.",
+    "scenariosDescription": "From shipping a small feature to untangling a big question, see how a connected workspace could fit your day.",
+    "scenariosLink": "Find your use case",
+    "compareTitle": "A different way to get there.",
+    "compareBody": "Not every task needs an agent workspace. Compare approaches and find the right fit for the work in front of you.",
+    "compareLink": "Compare the approaches",
+    "faqEyebrow": "A few things you might be wondering",
+    "faqTitle": "Good questions.\nStraight answers.",
+    "faq": {
+      "product": {
+        "question": "Is {brand} a real product?",
+        "answer": "No. {brand} is a fictional AI workspace used to demonstrate this reusable product website template. Its interface previews and product descriptions are illustrative, not a live AI service."
+      },
+      "customize": {
+        "question": "Can I make this template my own?",
+        "answer": "Yes. Replace the brand and action links in the site configuration, edit the English and Chinese content, and adjust the shared design tokens. The page layouts remain reusable."
+      },
+      "languages": {
+        "question": "Which languages does the website support?",
+        "answer": "English and Simplified Chinese are included. On your first visit, the website checks your browser language. Your manual language choice is remembered, and unsupported languages fall back to English."
+      },
+      "data": {
+        "question": "Does the demo connect to my files or accounts?",
+        "answer": "No. The preview is a local, scripted interface. It does not send prompts, access your files, or connect to external accounts. Real product services must be connected separately."
+      },
+      "backend": {
+        "question": "Does this include sign-in, billing, or a backend?",
+        "answer": "No. This is a product marketing template. Registration, downloads, and contact destinations can be configured as external links. No login, payment, or email service is built in."
+      }
+    },
+    "ctaEyebrow": "Less friction. More forward.",
+    "ctaTitle": "Make space for\nyour next good idea.",
+    "ctaBody": "Take a look around. See what a more connected way of working could feel like.",
+    "ctaButton": "Find your starting point"
+  },
+  "demo": {
+    "tabs": {
+      "build": "Build something",
+      "research": "Find clarity",
+      "automate": "Connect the dots"
+    },
+    "workspace": "Personal workspace",
+    "windowTitle": "A calmer place to make things",
+    "newThread": "New conversation",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "previousThread": "A better onboarding flow",
+    "olderThread": "Notes for Monday",
+    "connections": "Connections",
+    "files": "Project files",
+    "web": "Web tools",
+    "settings": "Workspace settings",
+    "greeting": "Let's make a little progress.",
+    "responseLabel": "{brand} · preview",
+    "review": "Ready for your review",
+    "artifact": "The outcome",
+    "illustrative": "Interactive preview · no live AI requests",
+    "scenes": {
+      "build": {
+        "thread": "A homepage worth opening",
+        "prompt": "Turn this launch brief into a focused homepage. Start with a plan.",
+        "response": "I'll keep the main message clear, reuse the existing design system, and show you the changes before they go anywhere.",
+        "stepOne": "Read the launch brief",
+        "stepTwo": "Map the page structure",
+        "stepThree": "Prepare a draft for review",
+        "artifactTitle": "A homepage with a point of view.",
+        "artifactSubtitle": "One message. One next step.",
+        "artifactTag": "Homepage draft",
+        "stat": "3 focused sections"
+      },
+      "research": {
+        "thread": "Make sense of the options",
+        "prompt": "Compare these project notes. What should we explore next, and why?",
+        "response": "I'll separate observations from assumptions, gather the trade-offs, and leave the final decision with you.",
+        "stepOne": "Organize the source notes",
+        "stepTwo": "Compare the trade-offs",
+        "stepThree": "Summarize open questions",
+        "artifactTitle": "A little less noise. A clearer choice.",
+        "artifactSubtitle": "Evidence before opinions.",
+        "artifactTag": "Decision brief",
+        "stat": "2 paths to consider"
+      },
+      "automate": {
+        "thread": "Give the routine a routine",
+        "prompt": "Outline a weekly update from our notes. Let me review it before sending.",
+        "response": "I'll group the work by project and prepare a concise update. Nothing will be sent from this preview.",
+        "stepOne": "Group the project notes",
+        "stepTwo": "Draft the weekly update",
+        "stepThree": "Leave it ready for approval",
+        "artifactTitle": "The update, without the scramble.",
+        "artifactSubtitle": "A useful rhythm for your week.",
+        "artifactTag": "Weekly update",
+        "stat": "1 draft, ready to review"
+      }
+    }
+  },
+  "collection": {
+    "searchLabel": "Search this collection",
+    "searchPlaceholder": "Find something useful…",
+    "all": "All topics",
+    "results": "{count, plural, =0 {No articles} one {# article} other {# articles}}",
+    "emptyTitle": "Nothing here just yet.",
+    "emptyBody": "Try a different search or clear the filters to see all articles.",
+    "reset": "Clear filters",
+    "read": "Explore",
+    "demoNote": "An illustrative catalog for a fictional product. No live services are connected."
+  },
+  "detail": {
+    "back": "Back to {collection}",
+    "steps": "What the workflow looks like",
+    "comparison": "The trade-offs, side by side",
+    "dimension": "What matters",
+    "related": "Keep exploring",
+    "relatedBody": "A few more pieces of the picture.",
+    "note": "This is a fictional product example, not a claim about a live service or a verified competitor review.",
+    "ctaTitle": "See how it all fits together.",
+    "ctaBody": "Explore the workspace, then make the template yours.",
+    "cta": "Get started"
+  },
+  "getStarted": {
+    "eyebrow": "Your next step, made simple",
+    "title": "Start with a little curiosity.",
+    "description": "Get to know the workspace, follow a workflow, and make something that feels like you.",
+    "noticeTitle": "You're exploring a template.",
+    "noticeBody": "{brand} is a fictional product, not a downloadable app or a live AI service. The previews are scripted and never access your files or accounts.",
+    "oneTitle": "Meet the workspace",
+    "oneBody": "See how context, plans, and review fit together. Begin with the features that matter to you.",
+    "oneLink": "Explore the features",
+    "twoTitle": "Walk through a real-shaped task",
+    "twoBody": "Follow an illustrative workflow from the initial request to a result ready for review.",
+    "twoLink": "Browse use cases",
+    "threeTitle": "Make this space your own",
+    "threeBody": "Set your brand and links in the site configuration. Replace the bilingual content and adjust the shared visual tokens.",
+    "threeLink": "See the example homepage",
+    "linksTitle": "Continue to the product",
+    "signup": "Create an account",
+    "download": "Download the app",
+    "contact": "Contact the team",
+    "configTitle": "Ready for your real product.",
+    "configBody": "Registration, download, and contact buttons appear here when their destinations are configured. Until then, there are no pretend buttons and nothing to submit."
+  },
+  "footer": {
+    "tagline": "A little less friction.\nA little more possibility.",
+    "product": "Explore",
+    "resources": "A closer look",
+    "note": "{brand} is a fictional product. Built as a reusable website template.",
+    "copyright": "© {year} {brand}. Example brand.",
+    "backTop": "Back to top"
+  },
+  "notFound": {
+    "eyebrow": "404 · A small detour",
+    "title": "This thread ends here.",
+    "description": "We couldn't find that page. Head back to the workspace, or explore a different idea.",
+    "button": "Back to home"
+  },
+  "metadata": {
+    "title": "{brand} — Your tools. One conversation.",
+    "description": "Explore {brand}, a fictional AI workspace and a reusable bilingual product website template. Your files, tools, and next idea, together."
+  }
+}

@@ -1,0 +1,299 @@
+---
+import { SITE } from '../config/site.config';
+import { NAV, FOOTER_NAV } from '../config/navigation';
+import { COPY } from '../config/copy';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** 当前页在导航中的 href，用于高亮 */
+  active?: string;
+  /** JSON-LD 结构化数据（详情页传入） */
+  schema?: Record<string, unknown>;
+  canonicalPath?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  active = '',
+  schema,
+  canonicalPath = Astro.url.pathname,
+  noindex = false
+} = Astro.props;
+
+const fullTitle = title === SITE.title ? title : `${title} | ${SITE.brand}`;
+const canonical = new URL(canonicalPath, SITE.url).href;
+const ogImage = new URL('/og.png', SITE.url).href;
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="keywords" content={SITE.keywords} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={SITE.brand} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={SITE.brand} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content={SITE.accent} data-accent={SITE.accent} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style is:global set:html={`:root{--accent:${SITE.accent}}`} />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const dark = saved
+            ? saved === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
+    {SITE.adsenseId && (
+      <script
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseId}`}
+        crossorigin="anonymous"
+      />
+    )}
+    {SITE.analyticsId && (
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.analyticsId}`} />
+    )}
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{COPY.ui.skipLink}</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">{SITE.brand}<span class="brand-dot">.</span></a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+          {NAV.map((item) =>
+            'items' in item ? (
+              <details
+                class:list={['nav-group', { 'is-active': item.items.some((link) => link.href === active) }]}
+              >
+                <summary>
+                  {item.label}
+                  <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3" /></svg>
+                </summary>
+                <div class="nav-dropdown">
+                  {item.items.map((link) => (
+                    <a href={link.href} aria-current={active === link.href ? 'page' : undefined}>
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              </details>
+            ) : (
+              <a class="nav-link" href={item.href} aria-current={active === item.href ? 'page' : undefined}>
+                {item.label}
+              </a>
+            )
+          )}
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          </button>
+          <button
+            class="icon-btn nav-toggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+        {NAV.map((item) =>
+          'items' in item ? (
+            <div class="mobile-group">
+              <span class="mobile-label">{item.label}</span>
+              <ul>
+                {item.items.map((link) => (
+                  <li>
+                    <a href={link.href} aria-current={active === link.href ? 'page' : undefined}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <a class="mobile-direct" href={item.href} aria-current={active === item.href ? 'page' : undefined}>
+              {item.label}
+            </a>
+          )
+        )}
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a class="brand" href="/">{SITE.brand}<span class="brand-dot">.</span></a>
+            <p>{SITE.description}</p>
+            <div class="footer-meta">
+              <span>
+                <span class="status-dot" aria-hidden="true"></span>
+                {COPY.footer.updated}
+              </span>
+              <span>{COPY.footer.disclaimer}</span>
+            </div>
+          </div>
+
+          {FOOTER_NAV.map((group) => (
+            <nav class="footer-col" aria-label={group.title}>
+              <h4>{group.title}</h4>
+              <ul>
+                {group.links.map((link) => (
+                  <li><a href={link.href}>{link.label}</a></li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+
+        <div class="footer-bottom">
+          <span>{COPY.footer.rights(new Date().getFullYear())}</span>
+          <span>{COPY.footer.rates}</span>
+        </div>
+      </div>
+    </footer>
+
+    <a class="to-top" href="#top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+    </a>
+
+    <script is:inline>
+      (() => {
+        const btn = document.querySelector('.theme-toggle');
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (!btn) return;
+        const lightColor = meta?.getAttribute('data-accent') || '#087f8c';
+        const sync = () => {
+          const dark = document.documentElement.dataset.theme === 'dark';
+          btn.setAttribute('aria-pressed', String(dark));
+          btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+          if (meta) meta.setAttribute('content', dark ? '#0d171c' : lightColor);
+        };
+        btn.addEventListener('click', () => {
+          const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          try {
+            localStorage.setItem('theme', next);
+          } catch {}
+          sync();
+        });
+        sync();
+      })();
+    </script>
+
+    <script is:inline>
+      (() => {
+        const groups = Array.from(document.querySelectorAll('details.nav-group'));
+        const closeAll = (except) => {
+          groups.forEach((group) => {
+            if (group !== except) group.open = false;
+          });
+        };
+        groups.forEach((group) => {
+          group.addEventListener('toggle', () => {
+            if (group.open) closeAll(group);
+          });
+        });
+        document.addEventListener('click', (event) => {
+          if (!(event.target instanceof Element) || !event.target.closest('.nav-group')) closeAll();
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') closeAll();
+        });
+      })();
+    </script>
+
+    <script is:inline>
+      (() => {
+        const btn = document.querySelector('.nav-toggle');
+        const panel = document.getElementById('mobile-nav');
+        const header = document.querySelector('.site-header');
+        if (!btn || !panel) return;
+        const setOpen = (open) => {
+          btn.setAttribute('aria-expanded', String(open));
+          btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          panel.hidden = !open;
+        };
+        const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
+        btn.addEventListener('click', () => setOpen(!isOpen()));
+        panel.addEventListener('click', (e) => {
+          if (e.target instanceof Element && e.target.closest('a')) setOpen(false);
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && isOpen()) {
+            setOpen(false);
+            btn.focus();
+          }
+        });
+        document.addEventListener('click', (e) => {
+          if (isOpen() && e.target instanceof Node && header && !header.contains(e.target)) {
+            setOpen(false);
+          }
+        });
+      })();
+    </script>
+
+    <script is:inline>
+      (() => {
+        const btn = document.querySelector('.to-top');
+        if (!btn) return;
+        const toggle = () => btn.classList.toggle('is-visible', window.scrollY > 480);
+        toggle();
+        window.addEventListener('scroll', toggle, { passive: true });
+      })();
+    </script>
+  </body>
+</html>

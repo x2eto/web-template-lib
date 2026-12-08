@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import RngCalculator from '../../components/RngCalculator.astro';
+import MaterialsCalculator from '../../components/MaterialsCalculator.astro';
+import { TOOLS } from '../../config/tools';
+import { COPY } from '../../config/copy';
+import { PROBABILITY_PRESETS } from '../../modules/probability/data';
+import { RECIPES } from '../../modules/crafting/data';
+import { COLLECTIONS } from '../../data/collections';
+import { collectionHref } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  return TOOLS.map((tool) => ({ params: { tool: tool.id }, props: { tool } }));
+}
+const { tool } = Astro.props;
+const related = COLLECTIONS.filter((collection) => collection.entries.some((entry) => entry.actions?.some((action) => action.tool === tool.id)));
+---
+<BaseLayout title={tool.title} description={tool.description} active="/tools/">
+  <PageHeader title={tool.title} description={tool.description}
+    crumbs={[{ label: COPY.ui.home, href: '/' }, { label: COPY.ui.tools, href: '/tools/' }, { label: tool.title }]} />
+  <div class="container">
+    {tool.id === 'probability' && <RngCalculator presets={PROBABILITY_PRESETS} />}
+    {tool.id === 'materials' && <MaterialsCalculator recipes={RECIPES} />}
+    <div class="note"><strong>{COPY.tools.assumptions}:</strong> {tool.assumptions} <a href="/about-data/">{COPY.ui.methodLink} →</a></div>
+    {related.length > 0 && <section class="section">
+      <h2>{COPY.ui.database}</h2>
+      <div class="browse-grid">{related.map((collection) => <a class="browse-item" href={collectionHref(collection.slug)}><span class="browse-name">{collection.title}</span><span class="browse-meta">{COPY.ui.entries(collection.entries.length)} →</span></a>)}</div>
+    </section>}
+  </div>
+</BaseLayout>

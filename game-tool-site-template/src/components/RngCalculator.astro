@@ -1,0 +1,368 @@
+---
+import type { ProbabilityPreset } from '../modules/probability/data';
+import { COPY, DEFAULTS } from '../modules/probability/copy';
+import {
+  MAX_ATTEMPTS,
+  calculate,
+  formatCount,
+  formatResultChance,
+  formatPercent,
+  humanHours,
+  parseAttempts,
+  parseAttemptsPerHour,
+  parseProbabilityPercent,
+  percentInputValue
+} from '../lib/rng';
+import type { InputError, ParseResult } from '../lib/rng';
+import { buildCurve } from '../lib/curve';
+
+interface Props {
+  /** 可选预设，页面传入；空数组时只支持自定义输入 */
+  presets: ProbabilityPreset[];
+  /** 表单 id 前缀，同页多个实例时区分 */
+  uid?: string;
+}
+
+const { presets, uid = 'probability' } = Astro.props;
+
+const CUSTOM = 'custom';
+
+const ids = {
+  preset: `${uid}-preset`,
+  probability: `${uid}-probability`,
+  probabilityHint: `${uid}-probability-hint`,
+  probabilityError: `${uid}-probability-error`,
+  attempts: `${uid}-attempts`,
+  attemptsHint: `${uid}-attempts-hint`,
+  attemptsError: `${uid}-attempts-error`,
+  rate: `${uid}-rate`,
+  rateHint: `${uid}-rate-hint`,
+  rateError: `${uid}-rate-error`
+};
+
+const initialPreset = presets[0] ?? null;
+const initialPercent = initialPreset ? percentInputValue(initialPreset.probability) : '';
+const initialAttempts = String(DEFAULTS.attempts);
+const initialRate = String(DEFAULTS.attemptsPerHour);
+
+const parsedProbability = parseProbabilityPercent(initialPercent);
+const parsedAttempts = parseAttempts(initialAttempts);
+const parsedRate = parseAttemptsPerHour(initialRate);
+
+const errorText = (messages: Record<InputError, string>, parsed: ParseResult): string =>
+  parsed.ok ? '' : messages[parsed.error];
+
+const probabilityError = errorText(COPY.errors.probability, parsedProbability);
+const attemptsError = errorText(COPY.errors.attempts, parsedAttempts);
+const rateError = errorText(COPY.errors.rate, parsedRate);
+
+const result =
+  parsedProbability.ok && parsedAttempts.ok && parsedRate.ok
+    ? calculate({
+        probability: parsedProbability.value / 100,
+        attempts: parsedAttempts.value,
+        attemptsPerHour: parsedRate.value
+      })
+    : null;
+
+const milestoneCells = (attempts: number | null, hours: number | null): [string, string] => [
+  attempts === null
+    ? result?.probability === 0 ? COPY.results.unreachable : COPY.results.numericLimit
+    : formatCount(attempts),
+  hours === null ? COPY.results.noTime : humanHours(hours)
+];
+
+const initialSub = !result
+  ? ''
+  : result.probability === 0
+    ? COPY.results.subUnreachable(formatCount(result.attempts))
+    : COPY.results.sub(
+        formatCount(result.attempts),
+        formatPercent(result.probability),
+        result.expectedAttempts === null ? COPY.results.numericLimit : formatCount(result.expectedAttempts, 2)
+      );
+
+const initialCurve = result ? buildCurve(result.probability, COPY.curve.labels, result.attempts) : '';
+
+// 预设来自页面 props，序列化进脚本前转义 '<'，避免提前闭合 script
+const serializedPresets = JSON.stringify(presets).replace(/</g, '\\u003c');
+---
+
+<div class="calc" id={uid} data-probability-calculator>
+  <div class="calc-inputs calc-inputs--four">
+    <div class="field">
+      <label for={ids.preset}>{COPY.presetLabel}</label>
+      <select id={ids.preset} data-role="preset">
+        {presets.map((preset) => (
+          <option value={preset.id} selected={preset.id === initialPreset?.id}>
+            {COPY.presetOption(preset.name, formatPercent(preset.probability))}
+          </option>
+        ))}
+        <option value={CUSTOM} selected={!initialPreset}>{COPY.customOption}</option>
+      </select>
+      <div class="hint">{COPY.presetHint}</div>
+    </div>
+
+    <div class="field">
+      <label for={ids.probability}>{COPY.probabilityLabel}</label>
+      <input
+        id={ids.probability}
+        data-role="probability"
+        type="number"
+        min="0"
+        max="100"
+        step="any"
+        inputmode="decimal"
+        value={initialPercent}
+        aria-describedby={`${ids.probabilityHint} ${ids.probabilityError}`}
+        aria-invalid={probabilityError ? 'true' : undefined}
+      />
+      <div class="hint" id={ids.probabilityHint}>{COPY.probabilityHint}</div>
+      <p class="field-error" id={ids.probabilityError} data-role="probability-error" aria-live="polite" hidden={!probabilityError}>
+        {probabilityError}
+      </p>
+    </div>
+
+    <div class="field">
+      <label for={ids.attempts}>{COPY.attemptsLabel}</label>
+      <input
+        id={ids.attempts}
+        data-role="attempts"
+        type="number"
+        min="0"
+        max={MAX_ATTEMPTS}
+        step="1"
+        inputmode="numeric"
+        value={initialAttempts}
+        aria-describedby={`${ids.attemptsHint} ${ids.attemptsError}`}
+        aria-invalid={attemptsError ? 'true' : undefined}
+      />
+      <div class="hint" id={ids.attemptsHint}>{COPY.attemptsHint}</div>
+      <p class="field-error" id={ids.attemptsError} data-role="attempts-error" aria-live="polite" hidden={!attemptsError}>
+        {attemptsError}
+      </p>
+    </div>
+
+    <div class="field">
+      <label for={ids.rate}>{COPY.rateLabel}</label>
+      <input
+        id={ids.rate}
+        data-role="rate"
+        type="number"
+        min="0"
+        step="any"
+        inputmode="decimal"
+        value={initialRate}
+        aria-describedby={`${ids.rateHint} ${ids.rateError}`}
+        aria-invalid={rateError ? 'true' : undefined}
+      />
+      <div class="hint" id={ids.rateHint}>{COPY.rateHint}</div>
+      <p class="field-error" id={ids.rateError} data-role="rate-error" aria-live="polite" hidden={!rateError}>
+        {rateError}
+      </p>
+    </div>
+  </div>
+
+  <div data-role="results" hidden={!result}>
+    <div class="calc-output">
+      <div class="calc-primary">
+        <p class="calc-eyebrow">{COPY.results.eyebrow}</p>
+        <p class="calc-value" data-role="chance">{result ? formatResultChance(result) : ''}</p>
+        <p class="calc-sub" data-role="sub">{initialSub}</p>
+      </div>
+
+      <div class="calc-compare">
+        <table>
+          <thead>
+            <tr>
+              <th>{COPY.results.columns.confidence}</th>
+              <th>{COPY.results.columns.attempts}</th>
+              <th>{COPY.results.columns.time}</th>
+            </tr>
+          </thead>
+          <tbody data-role="milestones">
+            {result?.milestones.map((milestone) => {
+              const [attempts, time] = milestoneCells(milestone.attempts, milestone.hours);
+              return (
+                <tr>
+                  <td>{formatPercent(milestone.confidence)}</td>
+                  <td>{attempts}</td>
+                  <td>{time}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="calc-curve">
+      <div class="curve-head">
+        <h3>{COPY.curve.title}</h3>
+        <span data-role="curve-sub">{result ? COPY.curve.sub(formatPercent(result.probability)) : ''}</span>
+      </div>
+      <div class="curve" data-role="curve" set:html={initialCurve}></div>
+      <p class="curve-caption">{COPY.curve.caption}</p>
+    </div>
+  </div>
+
+  <details class="calc-more">
+    <summary>{COPY.more.summary}</summary>
+    <div class="calc-more-body">
+      {COPY.more.paragraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+  </details>
+
+  <p class="calc-foot">{COPY.foot}</p>
+
+  <script type="application/json" data-role="presets" set:html={serializedPresets}></script>
+</div>
+
+<style>
+  .field-error {
+    margin: 6px 0 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--danger);
+  }
+
+  .field input[aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+</style>
+
+<script>
+  import { COPY } from '../modules/probability/copy';
+  import {
+    calculate,
+    formatCount,
+    formatResultChance,
+    formatPercent,
+    humanHours,
+    parseAttempts,
+    parseAttemptsPerHour,
+    parseProbabilityPercent,
+    percentInputValue
+  } from '../lib/rng';
+  import type { ParseResult } from '../lib/rng';
+  import { buildCurve } from '../lib/curve';
+  import type { ProbabilityPreset } from '../modules/probability/data';
+
+  const CUSTOM = 'custom';
+
+  // 每个实例只在自身 root 内查找节点，互不影响
+  document.querySelectorAll<HTMLElement>('[data-probability-calculator]').forEach((root) => {
+    if (root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+
+    const dataEl = root.querySelector<HTMLScriptElement>('script[data-role="presets"]');
+    const select = root.querySelector<HTMLSelectElement>('[data-role="preset"]');
+    const probabilityInput = root.querySelector<HTMLInputElement>('[data-role="probability"]');
+    const attemptsInput = root.querySelector<HTMLInputElement>('[data-role="attempts"]');
+    const rateInput = root.querySelector<HTMLInputElement>('[data-role="rate"]');
+    if (!dataEl?.textContent || !select || !probabilityInput || !attemptsInput || !rateInput) return;
+
+    const presets = JSON.parse(dataEl.textContent) as ProbabilityPreset[];
+
+    const probabilityError = root.querySelector<HTMLElement>('[data-role="probability-error"]');
+    const attemptsError = root.querySelector<HTMLElement>('[data-role="attempts-error"]');
+    const rateError = root.querySelector<HTMLElement>('[data-role="rate-error"]');
+    const results = root.querySelector<HTMLElement>('[data-role="results"]');
+    const chanceOut = root.querySelector<HTMLElement>('[data-role="chance"]');
+    const subOut = root.querySelector<HTMLElement>('[data-role="sub"]');
+    const rows = root.querySelector<HTMLElement>('[data-role="milestones"]');
+    const curve = root.querySelector<HTMLElement>('[data-role="curve"]');
+    const curveSub = root.querySelector<HTMLElement>('[data-role="curve-sub"]');
+
+    // number 输入框里的非法字符会让 value 变成空串，需要单独识别
+    const read = (input: HTMLInputElement, parse: (raw: string) => ParseResult): ParseResult =>
+      input.validity?.badInput ? { ok: false, error: 'notANumber' } : parse(input.value);
+
+    const setFieldError = (input: HTMLInputElement, output: HTMLElement | null, message: string) => {
+      if (message) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+      if (!output) return;
+      output.textContent = message;
+      output.hidden = message === '';
+    };
+
+    const render = () => {
+      const probability = read(probabilityInput, parseProbabilityPercent);
+      const attempts = read(attemptsInput, parseAttempts);
+      const rate = read(rateInput, parseAttemptsPerHour);
+
+      setFieldError(probabilityInput, probabilityError, probability.ok ? '' : COPY.errors.probability[probability.error]);
+      setFieldError(attemptsInput, attemptsError, attempts.ok ? '' : COPY.errors.attempts[attempts.error]);
+      setFieldError(rateInput, rateError, rate.ok ? '' : COPY.errors.rate[rate.error]);
+
+      // 任一输入非法就隐藏旧结果，避免把过期数字当成当前结论
+      if (!probability.ok || !attempts.ok || !rate.ok) {
+        if (results) results.hidden = true;
+        return;
+      }
+
+      const result = calculate({
+        probability: probability.value / 100,
+        attempts: attempts.value,
+        attemptsPerHour: rate.value
+      });
+
+      if (chanceOut) chanceOut.textContent = formatResultChance(result);
+      if (subOut) {
+        subOut.textContent =
+          result.probability === 0
+            ? COPY.results.subUnreachable(formatCount(result.attempts))
+            : COPY.results.sub(
+                formatCount(result.attempts),
+                formatPercent(result.probability),
+                result.expectedAttempts === null ? COPY.results.numericLimit : formatCount(result.expectedAttempts, 2)
+              );
+      }
+      if (rows) {
+        rows.replaceChildren(
+          ...result.milestones.map((milestone) => {
+            const tr = document.createElement('tr');
+            const cells = [
+              formatPercent(milestone.confidence),
+              milestone.attempts === null
+                ? result.probability === 0 ? COPY.results.unreachable : COPY.results.numericLimit
+                : formatCount(milestone.attempts),
+              milestone.hours === null ? COPY.results.noTime : humanHours(milestone.hours)
+            ];
+            for (const text of cells) {
+              const td = document.createElement('td');
+              td.textContent = text;
+              tr.appendChild(td);
+            }
+            return tr;
+          })
+        );
+      }
+      if (curveSub) curveSub.textContent = COPY.curve.sub(formatPercent(result.probability));
+      if (curve) curve.innerHTML = buildCurve(result.probability, COPY.curve.labels, result.attempts);
+      if (results) results.hidden = false;
+    };
+
+    select.addEventListener('change', () => {
+      const preset = presets.find((entry) => entry.id === select.value);
+      if (preset) probabilityInput.value = percentInputValue(preset.probability);
+      render();
+    });
+
+    probabilityInput.addEventListener('input', () => {
+      if (select.value !== CUSTOM) select.value = CUSTOM;
+      render();
+    });
+    attemptsInput.addEventListener('input', render);
+    rateInput.addEventListener('input', render);
+
+    // ?preset=id 预选；未知 id 回落到首个预设，空预设列表则走自定义
+    const wanted = new URLSearchParams(window.location.search).get('preset');
+    const preset = presets.find((entry) => entry.id === wanted) ?? presets[0] ?? null;
+    select.value = preset ? preset.id : CUSTOM;
+    probabilityInput.value = preset ? percentInputValue(preset.probability) : '';
+    render();
+  });
+</script>

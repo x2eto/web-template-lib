@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { COPY } from '../config/copy';
+
+const { notFound } = COPY;
+---
+
+<BaseLayout title={notFound.seoTitle} description={notFound.seoDescription} canonicalPath="/404.html" noindex>
+  <PageHeader title={notFound.headerTitle} description={notFound.headerDescription} />
+  <div class="container">
+    <div class="page-actions">
+      <a class="btn" href="/">{notFound.homeLink}</a>
+      <a class="btn btn-ghost" href="/tools/">{notFound.toolsLink}</a>
+    </div>
+  </div>
+</BaseLayout>

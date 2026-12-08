@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ToolCards from '../../components/ToolCards.astro';
+import { COPY } from '../../config/copy';
+import { TOOLS } from '../../config/tools';
+---
+<BaseLayout title={COPY.ui.tools} description={COPY.tools.description} active="/tools/">
+  <PageHeader title={COPY.tools.title} description={COPY.tools.description} />
+  <div class="container"><ToolCards tools={TOOLS} /></div>
+</BaseLayout>

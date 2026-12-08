@@ -1,0 +1,26 @@
+{
+  "name": "game-tool-site-template",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "集合驱动的游戏工具与资料站模板（Astro 静态站）",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "node --experimental-strip-types --test src/lib/rng.test.ts src/lib/crafting.test.ts src/lib/catalog.test.ts src/data/sample-data.test.ts"
+  },
+  "engines": {
+    "node": ">=22.6"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^5.13.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/node": "^26.6.11",
+    "typescript": "^5.9.2"
+  }
+}

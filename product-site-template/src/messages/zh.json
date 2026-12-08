@@ -1,0 +1,229 @@
+{
+  "common": {
+    "skipContent": "跳转到主要内容",
+    "readMore": "进一步了解",
+    "viewAll": "查看全部",
+    "backHome": "返回首页",
+    "language": "语言",
+    "switchLanguage": "切换语言",
+    "lightTheme": "切换到亮色主题",
+    "darkTheme": "切换到暗色主题",
+    "demo": "概念产品",
+    "arrowLabel": "打开页面"
+  },
+  "nav": {
+    "features": "产品功能",
+    "integrations": "工具集成",
+    "useCases": "使用场景",
+    "compare": "方案对比",
+    "getStarted": "开始使用",
+    "openMenu": "展开导航",
+    "closeMenu": "收起导航"
+  },
+  "home": {
+    "eyebrow": "少一点忙碌，多一点创造。",
+    "titleFirst": "工具不再分散，",
+    "titleSecond": "想法一路向前。",
+    "description": "认识 {brand}，一个更从容的 AI 工作台。把文件、工具与新想法放在一起，让下一步工作，按你的节奏发生。",
+    "primary": "认识你的工作台",
+    "secondary": "看看它如何工作",
+    "heroNote": "虚构的示例产品，可以完整探索的网站模板。",
+    "demoLabel": "走进 {brand} 工作台",
+    "toolsTitle": "熟悉的工作方式，不必在窗口间来回。",
+    "toolsNote": "以下为示例连接，未接入真实服务。",
+    "toolFiles": "本地文件",
+    "toolTerminal": "终端",
+    "toolWeb": "网页工具",
+    "toolCode": "代码编辑器",
+    "toolNotes": "工作笔记",
+    "featuresEyebrow": "给认真做事，留一点空间",
+    "featuresTitle": "少一点准备，\n多一点进展。",
+    "featuresDescription": "从已有信息出发，把想法变成清晰的步骤。重要的决定，始终留在你手中。",
+    "featuresLink": "探索全部功能",
+    "featureOneTitle": "工作接着做，思路不断线。",
+    "featureOneBody": "文件、笔记与决策放在一起。回来时继续上次的思路，而不是重新翻找浏览器标签。",
+    "featureTwoTitle": "一句需求，变成清楚的下一步。",
+    "featureTwoBody": "把任务拆成看得见的步骤。先确认计划，再开始行动。",
+    "featureThreeTitle": "最后一步，由你决定。",
+    "featureThreeBody": "看清将要发生的改动，批准合适的部分。其他内容，保持原样。",
+    "contextLabel": "项目上下文",
+    "contextFile": "上线需求简报",
+    "contextNotes": "设计决策记录",
+    "contextConnected": "已加入当前对话",
+    "workflowLabel": "清晰的计划，而不是黑盒",
+    "workflowFirst": "阅读需求简报",
+    "workflowSecond": "准备改动草稿",
+    "workflowThird": "请你确认后继续",
+    "reviewLabel": "等你准备好，再继续",
+    "reviewFile": "homepage.tsx",
+    "reviewChange": "更清晰的产品介绍",
+    "reviewStatus": "等待你的确认",
+    "principlesEyebrow": "顺着你的思路，而不是打断它",
+    "principlesTitle": "一个助手，而不是另一件待办。",
+    "principleOneTitle": "先理解，再动手",
+    "principleOneBody": "只带入任务需要的文件与工具，让每次工作的范围清楚可见。",
+    "principleTwoTitle": "进展一直看得见",
+    "principleTwoBody": "跟进计划、查看输出，也知道哪一步还需要你做决定。",
+    "principleThreeTitle": "重要决定留给你",
+    "principleThreeBody": "有意义的改动发生前，先由你确认。自动化也应该有分寸。",
+    "scenariosEyebrow": "把时间，留给真正重要的事",
+    "scenariosTitle": "不同的工作，\n同样清晰的思路。",
+    "scenariosDescription": "从交付一个小功能，到理清一个大问题，看看连贯的工作方式如何融入你的一天。",
+    "scenariosLink": "找到适合你的场景",
+    "compareTitle": "到达目标，不止一种方式。",
+    "compareBody": "并不是每个任务都需要智能工作台。了解不同方式的取舍，找到适合眼前工作的那一种。",
+    "compareLink": "对比不同的工作方式",
+    "faqEyebrow": "你可能还想知道",
+    "faqTitle": "好问题，\n直接回答。",
+    "faq": {
+      "product": {
+        "question": "{brand} 是一个真实产品吗？",
+        "answer": "不是。{brand} 是为这个可复用网站模板设计的虚构 AI 工作台。界面预览与产品描述都用于展示，不提供真实 AI 服务。"
+      },
+      "customize": {
+        "question": "可以把模板改成自己的产品官网吗？",
+        "answer": "可以。在站点配置中替换品牌与入口链接，编辑中英文内容，并调整共享设计变量，就能复用已有的页面结构。"
+      },
+      "languages": {
+        "question": "网站支持哪些语言？",
+        "answer": "首版包含英文与简体中文。首次访问时会识别浏览器语言；手动切换后的选择会被记住。无法匹配的语言默认使用英文。"
+      },
+      "data": {
+        "question": "演示会连接我的文件或账号吗？",
+        "answer": "不会。预览是本地预设的交互界面，不发送提示词、不访问文件，也不连接外部账号。真实产品服务需要另外接入。"
+      },
+      "backend": {
+        "question": "模板包含登录、支付或后端吗？",
+        "answer": "不包含。这是产品介绍网站模板，可通过配置跳转至外部注册、下载或联系入口，不内置登录、支付和邮件服务。"
+      }
+    },
+    "ctaEyebrow": "少一点阻力，多一点向前。",
+    "ctaTitle": "给下一个好想法，\n留出位置。",
+    "ctaBody": "不妨四处看看，感受一种更连贯、更从容的工作方式。",
+    "ctaButton": "找到你的起点"
+  },
+  "demo": {
+    "tabs": {
+      "build": "做出一点东西",
+      "research": "理清一个问题",
+      "automate": "串起日常工作"
+    },
+    "workspace": "个人工作空间",
+    "windowTitle": "一个更从容的创作空间",
+    "newThread": "新建对话",
+    "today": "今天",
+    "yesterday": "昨天",
+    "previousThread": "更顺畅的新手引导",
+    "olderThread": "周一的工作笔记",
+    "connections": "已连接的工具",
+    "files": "项目文件",
+    "web": "网页工具",
+    "settings": "工作空间设置",
+    "greeting": "今天，让想法往前走一点。",
+    "responseLabel": "{brand} · 界面预览",
+    "review": "已准备好，等你确认",
+    "artifact": "这次的成果",
+    "illustrative": "交互预览 · 不发送真实 AI 请求",
+    "scenes": {
+      "build": {
+        "thread": "一个值得打开的首页",
+        "prompt": "把这份上线简报整理成一个重点清晰的首页，先给我看看计划。",
+        "response": "我会突出主要信息，沿用已有设计规范，并在发布之前把改动交给你确认。",
+        "stepOne": "阅读上线需求简报",
+        "stepTwo": "梳理页面内容结构",
+        "stepThree": "准备草稿，等待确认",
+        "artifactTitle": "一个有自己主张的首页。",
+        "artifactSubtitle": "一个重点，一个清楚的下一步。",
+        "artifactTag": "首页草稿",
+        "stat": "3 个重点区块"
+      },
+      "research": {
+        "thread": "把几个选择看清楚",
+        "prompt": "对比这些项目笔记，接下来应该探索哪个方向？给出你的理由。",
+        "response": "我会区分事实与假设，整理不同选择的取舍，把最终决定留给你。",
+        "stepOne": "整理原始项目笔记",
+        "stepTwo": "对比方案与取舍",
+        "stepThree": "汇总仍需确认的问题",
+        "artifactTitle": "少一点杂音，多一点清晰。",
+        "artifactSubtitle": "先看依据，再做判断。",
+        "artifactTag": "决策简报",
+        "stat": "2 个待考虑的方向"
+      },
+      "automate": {
+        "thread": "让日常工作有个节奏",
+        "prompt": "用这些笔记整理一份周报，发送之前先让我确认一下。",
+        "response": "我会按项目归纳进展，准备一份简洁的周报。这个预览不会发送任何内容。",
+        "stepOne": "按项目归类工作笔记",
+        "stepTwo": "准备周报草稿",
+        "stepThree": "留待你审核确认",
+        "artifactTitle": "周报，不必临时拼凑。",
+        "artifactSubtitle": "为一周工作，找到合适的节奏。",
+        "artifactTag": "本周进展",
+        "stat": "1 份待审核的草稿"
+      }
+    }
+  },
+  "collection": {
+    "searchLabel": "搜索当前目录",
+    "searchPlaceholder": "找一点有用的内容…",
+    "all": "全部主题",
+    "results": "共 {count} 篇内容",
+    "emptyTitle": "还没找到匹配的内容。",
+    "emptyBody": "换个关键词，或清除筛选查看全部内容。",
+    "reset": "清除筛选",
+    "read": "进一步了解",
+    "demoNote": "虚构产品的示例目录，未连接任何真实服务。"
+  },
+  "detail": {
+    "back": "返回{collection}",
+    "steps": "工作如何一步步展开",
+    "comparison": "把不同方式，放在一起看",
+    "dimension": "关注的维度",
+    "related": "接着探索",
+    "relatedBody": "再了解几块拼图，看到更完整的工作方式。",
+    "note": "这里展示的是虚构产品示例，不代表真实服务承诺，也不是真实竞品评测。",
+    "ctaTitle": "看看它们如何一起工作。",
+    "ctaBody": "探索工作台，再把模板变成你自己的产品故事。",
+    "cta": "开始使用"
+  },
+  "getStarted": {
+    "eyebrow": "下一步，可以很简单",
+    "title": "从一点好奇开始。",
+    "description": "认识工作台，走过一个流程，然后做出属于你自己的东西。",
+    "noticeTitle": "你正在探索一个网站模板。",
+    "noticeBody": "{brand} 是虚构产品，不是可下载的应用，也不提供真实 AI 服务。演示采用预设内容，不会访问你的文件或账号。",
+    "oneTitle": "先认识这个工作台",
+    "oneBody": "看看上下文、计划与人工确认如何配合，从你最关心的功能开始。",
+    "oneLink": "探索产品功能",
+    "twoTitle": "走过一个具体任务",
+    "twoBody": "跟随示例流程，从最初的需求，一直走到可以审核的成果。",
+    "twoLink": "浏览使用场景",
+    "threeTitle": "把这里变成你的产品",
+    "threeBody": "在站点配置中设置品牌和链接，替换中英文内容，再调整共享的视觉变量。",
+    "threeLink": "查看示例首页",
+    "linksTitle": "前往真实产品",
+    "signup": "创建账号",
+    "download": "下载应用",
+    "contact": "联系团队",
+    "configTitle": "为你的真实产品，留好入口。",
+    "configBody": "配置注册、下载和联系地址后，对应按钮会显示在这里。在此之前，没有假按钮，也不需要提交任何信息。"
+  },
+  "footer": {
+    "tagline": "少一点阻力，\n多一点可能。",
+    "product": "探索产品",
+    "resources": "进一步了解",
+    "note": "{brand} 是虚构产品，用于展示可复用的产品网站模板。",
+    "copyright": "© {year} {brand} · 示例品牌",
+    "backTop": "返回顶部"
+  },
+  "notFound": {
+    "eyebrow": "404 · 暂时绕个小弯",
+    "title": "这条线索，到这里结束了。",
+    "description": "没有找到这个页面。回到首页，或换一个方向继续探索。",
+    "button": "返回首页"
+  },
+  "metadata": {
+    "title": "{brand} — 工具不再分散，想法一路向前",
+    "description": "探索 {brand}，一个虚构的 AI 工作台与可复用的双语产品网站模板。把文件、工具与下一个好想法，放在一起。"
+  }
+}

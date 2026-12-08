@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { COPY } from '../../config/copy';
+import { COLLECTIONS } from '../../data/collections';
+import { collectionHref } from '../../lib/catalog';
+---
+<BaseLayout title={COPY.ui.database} description={COPY.database.description} active="/database/">
+  <PageHeader title={COPY.database.title} description={COPY.database.description} />
+  <div class="container">
+    <div class="collection-grid">
+      {COLLECTIONS.map((collection) => (
+        <a class="collection-link" href={collectionHref(collection.slug)}>
+          <h2>{collection.title}</h2>
+          <p>{collection.description}</p>
+          <p class="collection-fields">{collection.fields.map((field) => field.label).join(' · ')}</p>
+          <span>{COPY.ui.entries(collection.entries.length)} →</span>
+        </a>
+      ))}
+    </div>
+    {COLLECTIONS.length === 0 && <p class="note">{COPY.database.empty}</p>}
+    <p class="data-note">{COPY.database.sampleNote}</p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import { COPY } from '../../../config/copy';
+import { SITE } from '../../../config/site.config';
+import { toolHref } from '../../../config/tools';
+import { COLLECTIONS } from '../../../data/collections';
+import { collectionHref, entryHref, formatField } from '../../../lib/catalog';
+
+export function getStaticPaths() {
+  return COLLECTIONS.flatMap((collection) => collection.entries.map((entry) => ({
+    params: { collection: collection.slug, slug: entry.slug }, props: { collection, entry }
+  })));
+}
+const { collection, entry } = Astro.props;
+const fields = collection.fields.filter((field) => entry.values[field.key] !== undefined);
+const actions = (entry.actions ?? []).flatMap((action) => {
+  const href = toolHref(action.tool, action.params);
+  return href ? [{ label: action.label, href }] : [];
+});
+const related = collection.entries.filter((item) => item.slug !== entry.slug).slice(0, 3);
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Article',
+  headline: entry.name, description: entry.summary, dateModified: SITE.dataUpdated,
+  about: { '@type': 'Thing', name: entry.name }
+};
+---
+<BaseLayout title={`${entry.name} — ${collection.title}`} description={entry.summary} active="/database/" schema={schema}>
+  <PageHeader title={entry.name} description={entry.summary}
+    crumbs={[{ label: COPY.ui.home, href: '/' }, { label: COPY.ui.database, href: '/database/' }, { label: collection.title, href: collectionHref(collection.slug) }, { label: entry.name }]}
+    meta={[COPY.ui.updated, COPY.ui.estimates]}>
+    {actions.map((action) => <a class="btn" href={action.href}>{action.label} →</a>)}
+  </PageHeader>
+  <div class="container">
+    <div class="info-grid entry-info">
+      <div class="prose">
+        <h2>{COPY.database.about}</h2>
+        <p>{entry.description ?? entry.summary}</p>
+        <p class="note">{COPY.database.sampleNote}</p>
+      </div>
+      {fields.length > 0 && <aside class="facts-panel" aria-label={COPY.database.facts}>
+        <h2>{COPY.database.facts}</h2>
+        <dl class="kv">{fields.map((field) => <Fragment>
+          <dt>{field.label}</dt>
+          <dd>{field.filter ? <a href={`${collectionHref(collection.slug)}?${new URLSearchParams({ [`f.${field.key}`]: String(entry.values[field.key]) })}`}>{formatField(entry.values[field.key], field.format)}</a> : formatField(entry.values[field.key], field.format)}</dd>
+        </Fragment>)}</dl>
+      </aside>}
+    </div>
+    {related.length > 0 && <section class="related">
+      <div class="section-head"><h2>{COPY.database.related}</h2><a href={collectionHref(collection.slug)}>{COPY.ui.browse} →</a></div>
+      <div class="browse-grid">{related.map((item) => <a class="browse-item" href={entryHref(collection.slug, item.slug)}><span class="browse-name">{item.name}</span><span class="browse-meta">{item.summary}</span></a>)}</div>
+    </section>}
+  </div>
+</BaseLayout>
