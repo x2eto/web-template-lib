@@ -108,6 +108,14 @@ export interface HasEntitlementOptions {
   now?: Date;
 }
 
+export function isEntitlementActive(
+  row: Pick<EntitlementRow, 'expiresAt' | 'revokedAt'>,
+  now: Date = new Date(),
+) {
+  if (row.revokedAt) return false;
+  return !row.expiresAt || row.expiresAt > now;
+}
+
 export async function hasEntitlement(
   userId: string,
   key: EntitlementKey | string,
@@ -127,4 +135,21 @@ export async function hasEntitlement(
     .limit(1);
 
   return rows.length > 0;
+}
+
+export async function listActiveEntitlementKeys(
+  userId: string,
+  {database = getDatabase(), now = new Date()}: HasEntitlementOptions = {},
+) {
+  const rows = await database
+    .select({key: entitlement.key, expiresAt: entitlement.expiresAt, revokedAt: entitlement.revokedAt})
+    .from(entitlement)
+    .where(eq(entitlement.userId, userId))
+    .orderBy(entitlement.grantedAt, entitlement.key);
+
+  return [
+    ...new Set(
+      rows.filter((row) => isEntitlementActive(row, now)).map((row) => row.key),
+    ),
+  ];
 }

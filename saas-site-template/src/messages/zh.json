@@ -75,13 +75,54 @@
     "account": {
       "eyebrow": "账户",
       "title": "你的账户",
-      "subtitle": "当前会话的登录信息。",
+      "subtitle": "登录信息、你持有的权益，以及背后的每一笔支付。",
       "name": "姓名",
       "email": "邮箱",
       "emailStatus": "邮箱状态",
       "verified": "已确认",
       "unverified": "未确认",
-      "signOut": "退出登录"
+      "signOut": "退出登录",
+      "accessTitle": "权益",
+      "accessHead": "权益项",
+      "accessStatus": "状态",
+      "accessEmpty": "还没有任何权益。每笔购买都会在这里写入它自己的权益。",
+      "accessActive": "有效至 {date}",
+      "accessPerpetual": "有效，长期",
+      "accessEnded": "已于 {date} 结束",
+      "accessRevoked": "已于 {date} 撤销",
+      "source": {
+        "order": "订单",
+        "subscription": "订阅"
+      },
+      "openWorkspace": "打开工作区",
+      "subscriptionsTitle": "订阅",
+      "subscriptionsHead": "方案",
+      "subscriptionsStatus": "状态",
+      "subscriptionsEmpty": "没有订阅。",
+      "subscriptionStatus": {
+        "active": "生效中",
+        "past_due": "已逾期",
+        "canceled": "已取消"
+      },
+      "renewsOn": "{date} 续期",
+      "endsOn": "{date} 到期",
+      "cancelsAtPeriodEnd": "周期结束后取消",
+      "manageBilling": "管理账单",
+      "billingPending": "正在打开账单…",
+      "billingFailed": "无法打开账单页，请稍后再试。",
+      "billingUnavailable": "当前部署未开启账单管理。",
+      "noBillingProfile": "还没有账单档案，完成首次支付后才会出现。",
+      "ordersTitle": "订单",
+      "ordersHead": "方案",
+      "ordersStatus": "状态",
+      "ordersEmpty": "还没有订单。",
+      "orderStatus": {
+        "pending": "待确认",
+        "paid": "已支付",
+        "refunded": "已退款",
+        "failed": "失败"
+      },
+      "viewOrder": "查看状态"
     }
   },
   "home": {
@@ -198,5 +239,18 @@
         }
       }
     }
+  },
+  "workspace": {
+    "eyebrow": "工作区",
+    "title": "云端工作区",
+    "body": "你的账户正在按工作区方案计费，所以这个页面对你开放。",
+    "lockedTitle": "工作区需要生效中的方案",
+    "lockedBody": "访问权限跟随工作区方案的计费周期。购买或续期后即可打开本页。",
+    "gateNote": "本页面与 /api/workspace 校验的是同一项权益，方案失效时两者会同时关闭。",
+    "grantsTitle": "生效中的权益",
+    "grantsCount": "{count} 项生效中",
+    "active": "生效中",
+    "seePricing": "查看价格",
+    "backToAccount": "返回账户"
   }
 }

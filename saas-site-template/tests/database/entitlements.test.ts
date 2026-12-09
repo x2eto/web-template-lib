@@ -9,6 +9,7 @@ import {entitlementKeys, getOffer} from '../../src/config/offers';
 import {
   grantOfferEntitlements,
   hasEntitlement,
+  listActiveEntitlementKeys,
   listEntitlements,
   revokeEntitlements,
   setSubscriptionExpiry,
@@ -183,5 +184,64 @@ test('entitlements are scoped to their owner', async () => {
   assert.equal(
     await hasEntitlement('u2', entitlementKeys.softwareLicense, {database}),
     false,
+  );
+});
+
+test('the active key list drops expired and revoked grants and repeats nothing', async () => {
+  await grantOfferEntitlements(
+    {
+      userId: 'u1',
+      offer: lifetime,
+      source: 'order',
+      sourceId: '00000000-0000-4000-8000-000000000007',
+      grantedAt: new Date('2026-01-01T00:00:00Z'),
+    },
+    database,
+  );
+  await grantOfferEntitlements(
+    {
+      userId: 'u1',
+      offer: proYearly,
+      source: 'subscription',
+      sourceId: '00000000-0000-4000-8000-000000000008',
+      grantedAt: new Date('2026-01-01T00:00:00Z'),
+      billingPeriodEnd: new Date('2026-02-01T00:00:00Z'),
+    },
+    database,
+  );
+
+  assert.deepEqual(
+    await listActiveEntitlementKeys('u1', {
+      database,
+      now: new Date('2026-01-15T00:00:00Z'),
+    }),
+    [
+      entitlementKeys.softwareLicense,
+      entitlementKeys.softwareUpdates,
+      entitlementKeys.workspaceAccess,
+    ],
+  );
+
+  assert.deepEqual(
+    await listActiveEntitlementKeys('u1', {
+      database,
+      now: new Date('2027-01-01T00:00:00Z'),
+    }),
+    [entitlementKeys.softwareLicense],
+  );
+
+  await revokeEntitlements(
+    'order',
+    '00000000-0000-4000-8000-000000000007',
+    new Date('2027-01-02T00:00:00Z'),
+    database,
+  );
+
+  assert.deepEqual(
+    await listActiveEntitlementKeys('u1', {
+      database,
+      now: new Date('2027-01-03T00:00:00Z'),
+    }),
+    [],
   );
 });

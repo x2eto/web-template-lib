@@ -75,13 +75,54 @@
     "account": {
       "eyebrow": "Account",
       "title": "Your account",
-      "subtitle": "Signed-in details for this session.",
+      "subtitle": "Signed-in details, the rights you hold, and every payment behind them.",
       "name": "Name",
       "email": "Email",
       "emailStatus": "Email status",
       "verified": "Confirmed",
       "unverified": "Not confirmed",
-      "signOut": "Sign out"
+      "signOut": "Sign out",
+      "accessTitle": "Access",
+      "accessHead": "Grant",
+      "accessStatus": "Status",
+      "accessEmpty": "No grants yet. Every purchase writes its own rights here.",
+      "accessActive": "Active until {date}",
+      "accessPerpetual": "Active, no expiry",
+      "accessEnded": "Ended {date}",
+      "accessRevoked": "Revoked {date}",
+      "source": {
+        "order": "Order",
+        "subscription": "Subscription"
+      },
+      "openWorkspace": "Open workspace",
+      "subscriptionsTitle": "Subscriptions",
+      "subscriptionsHead": "Plan",
+      "subscriptionsStatus": "Status",
+      "subscriptionsEmpty": "No subscriptions.",
+      "subscriptionStatus": {
+        "active": "Active",
+        "past_due": "Past due",
+        "canceled": "Canceled"
+      },
+      "renewsOn": "Renews {date}",
+      "endsOn": "Ends {date}",
+      "cancelsAtPeriodEnd": "Cancels at period end",
+      "manageBilling": "Manage billing",
+      "billingPending": "Opening billing…",
+      "billingFailed": "Billing could not be opened. Try again in a moment.",
+      "billingUnavailable": "Billing is not available on this deployment.",
+      "noBillingProfile": "No billing profile yet. It appears after your first payment.",
+      "ordersTitle": "Orders",
+      "ordersHead": "Offer",
+      "ordersStatus": "Status",
+      "ordersEmpty": "No orders yet.",
+      "orderStatus": {
+        "pending": "Pending",
+        "paid": "Paid",
+        "refunded": "Refunded",
+        "failed": "Failed"
+      },
+      "viewOrder": "View status"
     }
   },
   "home": {
@@ -198,5 +239,18 @@
         }
       }
     }
+  },
+  "workspace": {
+    "eyebrow": "Workspace",
+    "title": "Hosted workspace",
+    "body": "This page is open because a workspace plan is being billed for your account.",
+    "lockedTitle": "The workspace needs an active plan",
+    "lockedBody": "Access follows the billing period of a workspace plan. Buy or renew one to open this page.",
+    "gateNote": "This page and /api/workspace check the same entitlement, so a lapsed plan closes both.",
+    "grantsTitle": "Active grants",
+    "grantsCount": "{count} active",
+    "active": "Active",
+    "seePricing": "See pricing",
+    "backToAccount": "Back to account"
   }
 }

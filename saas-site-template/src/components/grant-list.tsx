@@ -1,12 +1,7 @@
 import {getTranslations} from 'next-intl/server';
-import type {EntitlementGrant, EntitlementKey} from '@/config/offers';
+import type {EntitlementGrant} from '@/config/offers';
 import type {Locale} from '@/i18n/routing';
-
-const labelKeys: Record<EntitlementKey, string> = {
-  'workspace.access': 'workspaceAccess',
-  'software.license': 'softwareLicense',
-  'software.updates': 'softwareUpdates',
-};
+import {entitlementLabelKey} from '@/lib/entitlement-labels';
 
 export async function GrantList({
   locale,
@@ -21,7 +16,9 @@ export async function GrantList({
     <ul className="ledger-rows">
       {grants.map((grant) => (
         <li key={grant.key} className="ledger-row">
-          <span className="ledger-label">{t(`labels.${labelKeys[grant.key]}`)}</span>
+          <span className="ledger-label">
+            {t(`labels.${entitlementLabelKey(grant.key)}`)}
+          </span>
           <span className="ledger-expiry">
             {grant.expires === 'after'
               ? t('expiry.after', {days: grant.days})
