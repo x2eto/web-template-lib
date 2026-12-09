@@ -134,7 +134,12 @@
       }
     },
     "checkoutDisabled": "当前部署未开启结账。配置 PAYMENT_PROVIDER 及服务商密钥后即可收款。",
-    "checkoutIncomplete": "结账已开启但配置不完整，缺少：{missing}。"
+    "checkoutIncomplete": "结账已开启但配置不完整，缺少：{missing}。",
+    "checkout": "前往结账",
+    "checkoutPending": "正在打开结账…",
+    "checkoutFailed": "无法发起结账，请稍后再试。",
+    "checkoutSignIn": "请先登录后再购买。",
+    "checkoutSignInLink": "去登录"
   },
   "grants": {
     "labels": {
@@ -161,5 +166,37 @@
     "homeDescription": "适用于订阅制或买断制软件的网站模板，权益按订单授予。",
     "pricingTitle": "价格",
     "pricingDescription": "对比订阅方案与桌面版买断。"
+  },
+  "checkout": {
+    "return": {
+      "eyebrow": "结账",
+      "title": "支付状态",
+      "body": "查看这笔支付的确认结果。",
+      "authorityNote": "是否开通以支付服务商的确认结果为准，本页面不作为依据。如果状态仍是待确认，请稍后刷新。",
+      "goToAccount": "前往账户",
+      "refresh": "刷新状态",
+      "state": {
+        "unknown": {
+          "title": "找不到该订单",
+          "body": "该链接可能属于其他账户，或订单已不存在。"
+        },
+        "pending": {
+          "title": "正在等待支付服务商确认",
+          "body": "服务商尚未确认这笔支付，确认后权益会立即生效。"
+        },
+        "paid": {
+          "title": "支付已确认",
+          "body": "你的权益已生效，可以在账户中查看。"
+        },
+        "refunded": {
+          "title": "该订单已退款",
+          "body": "该订单带来的权益已终止。"
+        },
+        "failed": {
+          "title": "结账未能发起",
+          "body": "没有产生扣款，可以从价格页重新发起。"
+        }
+      }
+    }
   }
 }

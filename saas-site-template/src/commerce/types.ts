@@ -12,11 +12,17 @@ export type NormalizedPaymentEvent =
       type: 'checkout.completed';
       checkoutId: string;
       customerId?: string;
+      paymentId?: string;
       subscription?: SubscriptionState;
     }
   | {type: 'subscription.updated'; subscription: SubscriptionState}
   | {type: 'subscription.canceled'; subscriptionId: string}
-  | {type: 'order.refunded'; checkoutId: string; subscriptionId?: string};
+  | {
+      type: 'order.refunded';
+      checkoutId?: string;
+      paymentId?: string;
+      subscriptionId?: string;
+    };
 
 const subscriptionStatuses: SubscriptionStatus[] = ['active', 'past_due', 'canceled'];
 
@@ -42,6 +48,7 @@ export function isNormalizedPaymentEvent(
       return (
         typeof event.checkoutId === 'string' &&
         (event.customerId === undefined || typeof event.customerId === 'string') &&
+        (event.paymentId === undefined || typeof event.paymentId === 'string') &&
         (event.subscription === undefined || isSubscriptionState(event.subscription))
       );
     case 'subscription.updated':
@@ -50,7 +57,8 @@ export function isNormalizedPaymentEvent(
       return typeof event.subscriptionId === 'string';
     case 'order.refunded':
       return (
-        typeof event.checkoutId === 'string' &&
+        (typeof event.checkoutId === 'string' ||
+          typeof event.paymentId === 'string') &&
         (event.subscriptionId === undefined || typeof event.subscriptionId === 'string')
       );
     default:

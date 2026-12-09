@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {getTranslations} from 'next-intl/server';
+import {CheckoutButton} from '@/components/checkout-button';
 import {GrantList} from '@/components/grant-list';
 import {offers} from '@/config/offers';
 import {getCapabilityStatus} from '@/config/runtime';
@@ -76,6 +77,8 @@ export default async function PricingPage({
               <div className="ledger-tear" />
               <GrantList locale={locale} grants={offer.grants} />
             </div>
+
+            {payment.ready ? <CheckoutButton offerId={offer.id} /> : null}
           </article>
         ))}
       </div>

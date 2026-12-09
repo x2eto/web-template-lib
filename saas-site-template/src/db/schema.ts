@@ -145,6 +145,7 @@ export const orders = pgTable(
     offerId: text('offer_id').notNull(),
     provider: text('provider').notNull(),
     providerCheckoutId: text('provider_checkout_id').unique(),
+    providerPaymentId: text('provider_payment_id').unique(),
     providerCustomerId: text('provider_customer_id'),
     status: orderStatus('status').notNull().default('pending'),
     amountCents: integer('amount_cents').notNull(),

@@ -134,7 +134,12 @@
       }
     },
     "checkoutDisabled": "Checkout is turned off on this deployment. Set PAYMENT_PROVIDER and the provider keys to accept payments.",
-    "checkoutIncomplete": "Checkout is turned on but incomplete. Missing: {missing}."
+    "checkoutIncomplete": "Checkout is turned on but incomplete. Missing: {missing}.",
+    "checkout": "Continue to checkout",
+    "checkoutPending": "Opening checkout…",
+    "checkoutFailed": "Checkout could not be started. Try again in a moment.",
+    "checkoutSignIn": "Sign in to buy.",
+    "checkoutSignInLink": "Sign in"
   },
   "grants": {
     "labels": {
@@ -161,5 +166,37 @@
     "homeDescription": "A template for software sold by subscription or one-time buyout, with per-order entitlements.",
     "pricingTitle": "Pricing",
     "pricingDescription": "Compare the subscription plans and the desktop buyout."
+  },
+  "checkout": {
+    "return": {
+      "eyebrow": "Checkout",
+      "title": "Payment status",
+      "body": "Track the confirmation of your payment.",
+      "authorityNote": "Access follows the payment provider's confirmation, not this page. If the status is still pending, refresh in a moment.",
+      "goToAccount": "Go to your account",
+      "refresh": "Refresh status",
+      "state": {
+        "unknown": {
+          "title": "We could not find that order",
+          "body": "The link may belong to another account or the order no longer exists."
+        },
+        "pending": {
+          "title": "We are waiting for the payment provider",
+          "body": "The provider has not confirmed this payment yet. Your access appears as soon as it does."
+        },
+        "paid": {
+          "title": "Payment confirmed",
+          "body": "Your entitlements are active. You can review them in your account."
+        },
+        "refunded": {
+          "title": "This order was refunded",
+          "body": "The entitlements from this order have ended."
+        },
+        "failed": {
+          "title": "Checkout did not start",
+          "body": "No payment was taken. You can start again from the pricing page."
+        }
+      }
+    }
   }
 }

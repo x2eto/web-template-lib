@@ -1,4 +1,4 @@
-import {and, eq} from 'drizzle-orm';
+import {and, desc, eq, isNotNull} from 'drizzle-orm';
 import type {Offer, PaymentProvider} from '../config/offers';
 import {getDatabase, type Database} from '../db/client';
 import {orders, type OrderRow} from '../db/schema';
@@ -23,7 +23,11 @@ export async function createPendingOrder(
 
 export async function attachCheckout(
   orderId: string,
-  input: {providerCheckoutId: string; providerCustomerId?: string},
+  input: {
+    providerCheckoutId: string;
+    providerCustomerId?: string;
+    providerPaymentId?: string;
+  },
   database: Database = getDatabase(),
 ) {
   await database
@@ -33,8 +37,60 @@ export async function attachCheckout(
       ...(input.providerCustomerId
         ? {providerCustomerId: input.providerCustomerId}
         : {}),
+      ...(input.providerPaymentId
+        ? {providerPaymentId: input.providerPaymentId}
+        : {}),
       updatedAt: new Date(),
     })
+    .where(eq(orders.id, orderId));
+}
+
+export async function findOrderByPaymentId(
+  provider: PaymentProvider,
+  providerPaymentId: string,
+  database: Database = getDatabase(),
+): Promise<OrderRow | undefined> {
+  const [row] = await database
+    .select()
+    .from(orders)
+    .where(
+      and(
+        eq(orders.provider, provider),
+        eq(orders.providerPaymentId, providerPaymentId),
+      ),
+    );
+
+  return row;
+}
+
+export async function findCustomerId(
+  userId: string,
+  provider: PaymentProvider,
+  database: Database = getDatabase(),
+): Promise<string | undefined> {
+  const [row] = await database
+    .select({providerCustomerId: orders.providerCustomerId})
+    .from(orders)
+    .where(
+      and(
+        eq(orders.userId, userId),
+        eq(orders.provider, provider),
+        isNotNull(orders.providerCustomerId),
+      ),
+    )
+    .orderBy(desc(orders.createdAt))
+    .limit(1);
+
+  return row?.providerCustomerId ?? undefined;
+}
+
+export async function markOrderFailed(
+  orderId: string,
+  database: Database = getDatabase(),
+) {
+  await database
+    .update(orders)
+    .set({status: 'failed', updatedAt: new Date()})
     .where(eq(orders.id, orderId));
 }
 

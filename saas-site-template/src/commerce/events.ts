@@ -10,6 +10,7 @@ import {
 import {
   attachCheckout,
   findOrderByCheckoutId,
+  findOrderByPaymentId,
   markOrderPaid,
   markOrderRefunded,
 } from './orders';
@@ -73,10 +74,14 @@ async function applyCheckoutCompleted(
   const offer = getOffer(order.offerId);
   if (!offer) throw new Error(`Unknown offer ${order.offerId}`);
 
-  if (event.customerId) {
+  if (event.customerId || event.paymentId) {
     await attachCheckout(
       order.id,
-      {providerCheckoutId: event.checkoutId, providerCustomerId: event.customerId},
+      {
+        providerCheckoutId: event.checkoutId,
+        ...(event.customerId ? {providerCustomerId: event.customerId} : {}),
+        ...(event.paymentId ? {providerPaymentId: event.paymentId} : {}),
+      },
       database,
     );
   }
@@ -163,8 +168,16 @@ async function applyOrderRefunded(
   occurredAt: Date,
   database: Database,
 ) {
-  const order = await findOrderByCheckoutId(provider, event.checkoutId, database);
-  if (!order) throw new Error(`Unknown checkout ${event.checkoutId}`);
+  const order = event.checkoutId
+    ? await findOrderByCheckoutId(provider, event.checkoutId, database)
+    : event.paymentId
+      ? await findOrderByPaymentId(provider, event.paymentId, database)
+      : undefined;
+  if (!order) {
+    throw new Error(
+      `Unknown order for refund ${event.checkoutId ?? event.paymentId}`,
+    );
+  }
   if (order.status === 'refunded') return;
 
   await markOrderRefunded(order.id, occurredAt, database);
