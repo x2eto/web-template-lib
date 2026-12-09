@@ -1,0 +1,89 @@
+{
+  "common": {
+    "skipContent": "Skip to content",
+    "lightTheme": "Switch to light theme",
+    "darkTheme": "Switch to dark theme",
+    "switchLanguage": "Switch language"
+  },
+  "nav": {
+    "pricing": "Pricing"
+  },
+  "home": {
+    "eyebrow": "Subscription or buyout",
+    "title": "Rent the workspace, or own the software outright.",
+    "subtitle": "Every purchase writes its own rights into one ledger, each with a clear end date. Nothing depends on a paid flag on your account.",
+    "primaryCta": "See pricing",
+    "secondaryCta": "How access works",
+    "ledgerTitle": "Active grants",
+    "waysTitle": "Two ways to buy",
+    "subscriptionEyebrow": "Subscription",
+    "subscriptionTitle": "Hosted workspace",
+    "subscriptionBody": "Billed monthly or yearly. Access follows the billing period and ends when the subscription does.",
+    "subscriptionPrice": "{monthly} a month or {yearly} a year",
+    "buyoutEyebrow": "Buyout",
+    "buyoutTitle": "Desktop license",
+    "buyoutBody": "One payment for the current version, plus updates for twelve months. Cloud compute is not included.",
+    "buyoutPrice": "{price} once",
+    "accessTitle": "How access is decided",
+    "ruleOneLabel": "Per order",
+    "ruleOne": "Each order grants its own rights, so two purchases never overwrite each other.",
+    "ruleTwoLabel": "Refunds",
+    "ruleTwo": "A refund revokes only the rights that came from that order.",
+    "ruleThreeLabel": "Confirmation",
+    "ruleThree": "The payment provider's signed webhook grants access. The success page does not."
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "Pay for what you keep",
+    "subtitle": "Three offers, one account. Prices are shown in USD; the payment provider calculates tax at checkout.",
+    "featured": "Most chosen",
+    "grantsTitle": "Grants",
+    "interval": {
+      "month": "per month",
+      "year": "per year",
+      "once": "one-time"
+    },
+    "offers": {
+      "pro-monthly": {
+        "name": "Workspace monthly",
+        "description": "Hosted workspace, billed every month."
+      },
+      "pro-yearly": {
+        "name": "Workspace yearly",
+        "description": "Hosted workspace, billed once a year."
+      },
+      "lifetime": {
+        "name": "Desktop buyout",
+        "description": "The current desktop version forever, with twelve months of updates."
+      }
+    },
+    "checkoutDisabled": "Checkout is turned off on this deployment. Set PAYMENT_PROVIDER and the provider keys to accept payments.",
+    "checkoutIncomplete": "Checkout is turned on but incomplete. Missing: {missing}."
+  },
+  "grants": {
+    "labels": {
+      "workspaceAccess": "Hosted workspace",
+      "softwareLicense": "Desktop license, current version",
+      "softwareUpdates": "Desktop updates"
+    },
+    "expiry": {
+      "billing_period": "Renews with billing",
+      "never": "No expiry",
+      "after": "{days} days"
+    }
+  },
+  "footer": {
+    "rights": "© {year} {name}. Replace this placeholder brand before launch."
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "body": "The link may be outdated. Everything public starts from the home page.",
+    "backHome": "Back to home"
+  },
+  "metadata": {
+    "homeTitle": "Subscription and buyout software",
+    "homeDescription": "A template for software sold by subscription or one-time buyout, with per-order entitlements.",
+    "pricingTitle": "Pricing",
+    "pricingDescription": "Compare the subscription plans and the desktop buyout."
+  }
+}

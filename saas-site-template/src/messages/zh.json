@@ -1,0 +1,89 @@
+{
+  "common": {
+    "skipContent": "跳到正文",
+    "lightTheme": "切换到亮色主题",
+    "darkTheme": "切换到暗色主题",
+    "switchLanguage": "切换语言"
+  },
+  "nav": {
+    "pricing": "价格"
+  },
+  "home": {
+    "eyebrow": "订阅或买断",
+    "title": "按月租用云端工作区，或者直接买断软件。",
+    "subtitle": "每一笔订单都会把对应的权益写进同一份账本，并标明到期时间。访问权限不依赖账户上的“已付费”标记。",
+    "primaryCta": "查看价格",
+    "secondaryCta": "权限如何判定",
+    "ledgerTitle": "当前权益",
+    "waysTitle": "两种购买方式",
+    "subscriptionEyebrow": "订阅",
+    "subscriptionTitle": "云端工作区",
+    "subscriptionBody": "按月或按年计费。权限跟随计费周期，订阅结束即失效。",
+    "subscriptionPrice": "每月 {monthly}，或每年 {yearly}",
+    "buyoutEyebrow": "买断",
+    "buyoutTitle": "桌面版授权",
+    "buyoutBody": "一次付费即可永久使用当前版本，并包含十二个月的更新。不含云端算力。",
+    "buyoutPrice": "一次付费 {price}",
+    "accessTitle": "权限如何判定",
+    "ruleOneLabel": "按订单",
+    "ruleOne": "每笔订单单独授予权益，两次购买不会互相覆盖。",
+    "ruleTwoLabel": "退款",
+    "ruleTwo": "退款只撤销该订单授予的权益。",
+    "ruleThreeLabel": "确认方式",
+    "ruleThree": "由支付服务商的签名回调授予权限，支付成功页不作为依据。"
+  },
+  "pricing": {
+    "eyebrow": "价格",
+    "title": "为你保留的东西付费",
+    "subtitle": "三种方案，一个账户。价格以美元展示，税费由支付服务商在结账时计算。",
+    "featured": "最多人选择",
+    "grantsTitle": "包含权益",
+    "interval": {
+      "month": "每月",
+      "year": "每年",
+      "once": "一次付费"
+    },
+    "offers": {
+      "pro-monthly": {
+        "name": "工作区月付",
+        "description": "云端工作区，按月计费。"
+      },
+      "pro-yearly": {
+        "name": "工作区年付",
+        "description": "云端工作区，按年计费。"
+      },
+      "lifetime": {
+        "name": "桌面版买断",
+        "description": "永久使用当前桌面版本，并包含十二个月更新。"
+      }
+    },
+    "checkoutDisabled": "当前部署未开启结账。配置 PAYMENT_PROVIDER 及服务商密钥后即可收款。",
+    "checkoutIncomplete": "结账已开启但配置不完整，缺少：{missing}。"
+  },
+  "grants": {
+    "labels": {
+      "workspaceAccess": "云端工作区",
+      "softwareLicense": "桌面版授权（当前版本）",
+      "softwareUpdates": "桌面版更新"
+    },
+    "expiry": {
+      "billing_period": "随计费周期续期",
+      "never": "长期有效",
+      "after": "{days} 天"
+    }
+  },
+  "footer": {
+    "rights": "© {year} {name}。上线前请替换这个占位品牌。"
+  },
+  "notFound": {
+    "title": "页面不存在",
+    "body": "链接可能已经过期。公开页面都可以从首页进入。",
+    "backHome": "返回首页"
+  },
+  "metadata": {
+    "homeTitle": "订阅与买断软件",
+    "homeDescription": "适用于订阅制或买断制软件的网站模板，权益按订单授予。",
+    "pricingTitle": "价格",
+    "pricingDescription": "对比订阅方案与桌面版买断。"
+  }
+}
