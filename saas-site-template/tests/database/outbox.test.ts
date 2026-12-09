@@ -7,12 +7,8 @@ import {drizzle} from 'drizzle-orm/pglite';
 import {migrate} from 'drizzle-orm/pglite/migrator';
 import type {Database} from '../../src/db/client';
 import {emailOutbox, schema} from '../../src/db/schema';
-import {
-  backoffMs,
-  lockTimeoutMs,
-  maxAttempts,
-  processOutboxBatch,
-} from '../../src/email/dispatch';
+import {backoffMs, lockTimeoutMs, maxAttempts} from '../../src/lib/queue';
+import {processOutboxBatch} from '../../src/email/dispatch';
 import {enqueueEmail} from '../../src/email/outbox';
 import type {EmailMessage, EmailSender} from '../../src/email/provider';
 

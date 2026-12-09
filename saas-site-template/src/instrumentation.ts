@@ -6,4 +6,7 @@ export async function register() {
 
   const {startInlineEmailWorker} = await import('./email/inline-worker');
   startInlineEmailWorker();
+
+  const {startInlinePaymentWorker} = await import('./commerce/inline-worker');
+  startInlinePaymentWorker();
 }

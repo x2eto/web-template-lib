@@ -2,15 +2,9 @@ import {eq, sql} from 'drizzle-orm';
 import type {Database} from '../db/client';
 import {emailOutbox} from '../db/schema';
 import type {Locale} from '../i18n/routing';
+import {backoffMs, lockTimeoutMs, maxAttempts} from '../lib/queue';
 import type {EmailSender} from './provider';
 import {isEmailTemplate, renderEmail} from './render';
-
-export const maxAttempts = 5;
-export const lockTimeoutMs = 5 * 60 * 1000;
-
-export function backoffMs(attempts: number) {
-  return Math.min(60_000 * 2 ** (attempts - 1), 60 * 60 * 1000);
-}
 
 interface ClaimedRow {
   id: string;

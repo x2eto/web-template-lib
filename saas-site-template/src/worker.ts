@@ -1,4 +1,5 @@
 import {readRuntimeEnv} from './config/runtime';
+import {processPaymentEventBatch} from './commerce/dispatch';
 import {getDatabase} from './db/client';
 import {processOutboxBatch} from './email/dispatch';
 import {createEmailSender} from './email/provider';
@@ -27,10 +28,20 @@ async function main() {
   const sender = createEmailSender();
 
   while (running) {
-    const {claimed, sent, failed} = await processOutboxBatch({database, sender});
-    if (claimed > 0) {
-      console.log(`[worker] claimed=${claimed} sent=${sent} failed=${failed}`);
-    } else {
+    const email = await processOutboxBatch({database, sender});
+    const payment = await processPaymentEventBatch({database});
+
+    if (email.claimed > 0) {
+      console.log(
+        `[worker] email claimed=${email.claimed} sent=${email.sent} failed=${email.failed}`,
+      );
+    }
+    if (payment.claimed > 0) {
+      console.log(
+        `[worker] payment claimed=${payment.claimed} applied=${payment.applied} failed=${payment.failed}`,
+      );
+    }
+    if (email.claimed === 0 && payment.claimed === 0) {
       await sleep(pollIntervalMs);
     }
   }
