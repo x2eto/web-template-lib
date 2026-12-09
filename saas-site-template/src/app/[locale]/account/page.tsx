@@ -4,7 +4,7 @@ import {redirect} from 'next/navigation';
 import {getTranslations} from 'next-intl/server';
 import {SignOutButton} from '@/components/auth/sign-out-button';
 import type {Locale} from '@/i18n/routing';
-import {getAuth} from '@/lib/auth';
+import {getSession} from '@/lib/session';
 import {localizedPath, pageMetadata} from '@/lib/metadata';
 
 export const dynamic = 'force-dynamic';
@@ -28,7 +28,7 @@ export default async function AccountPage({
   params: Promise<{locale: Locale}>;
 }) {
   const {locale} = await params;
-  const session = await getAuth().api.getSession({headers: await headers()});
+  const session = await getSession(await headers());
   if (!session) redirect(localizedPath(locale, '/sign-in'));
 
   const t = await getTranslations({locale, namespace: 'auth.account'});

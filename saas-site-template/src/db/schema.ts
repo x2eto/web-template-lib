@@ -109,6 +109,25 @@ export const emailOutbox = pgTable(
 
 export type EmailOutboxRow = typeof emailOutbox.$inferSelect;
 
+export const storedFile = pgTable(
+  'stored_file',
+  {
+    id: uuid('id').defaultRandom().primaryKey(),
+    userId: text('user_id')
+      .notNull()
+      .references(() => user.id, {onDelete: 'cascade'}),
+    key: text('key').notNull().unique(),
+    filename: text('filename').notNull(),
+    contentType: text('content_type').notNull(),
+    size: integer('size').notNull(),
+    createdAt: timestamp('created_at', {withTimezone: true}).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', {withTimezone: true}).notNull().defaultNow(),
+  },
+  (table) => [index('stored_file_user_id_idx').on(table.userId)],
+);
+
+export type StoredFileRow = typeof storedFile.$inferSelect;
+
 export const authSchema = {user, session, account, verification};
 
-export const schema = {...authSchema, emailOutbox};
+export const schema = {...authSchema, emailOutbox, storedFile};
