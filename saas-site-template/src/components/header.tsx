@@ -1,4 +1,5 @@
 import {getTranslations} from 'next-intl/server';
+import {AccountMenu} from '@/components/account-menu';
 import {Brand} from '@/components/brand';
 import {LanguageSwitcher, ThemeToggle} from '@/components/preferences';
 import {Link} from '@/i18n/navigation';
@@ -13,9 +14,13 @@ export async function Header() {
           <Brand />
         </Link>
         <nav className="ml-auto flex items-center gap-5 text-sm">
-          <Link href="/pricing" className="text-ink-muted transition-colors hover:text-ink">
+          <Link
+            href="/pricing"
+            className="text-ink-muted transition-colors hover:text-ink"
+          >
             {t('pricing')}
           </Link>
+          <AccountMenu />
           <LanguageSwitcher />
           <ThemeToggle />
         </nav>

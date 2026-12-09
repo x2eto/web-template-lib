@@ -7,7 +7,7 @@ import {drizzle as drizzlePglite} from 'drizzle-orm/pglite';
 import {migrate as migratePglite} from 'drizzle-orm/pglite/migrator';
 import {Pool} from 'pg';
 import {readRuntimeEnv} from '../config/runtime';
-import * as schema from './schema';
+import {schema} from './schema';
 
 const migrationsFolder = join(process.cwd(), 'drizzle');
 

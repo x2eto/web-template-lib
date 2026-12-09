@@ -5,7 +5,7 @@ import type {NodePgDatabase} from 'drizzle-orm/node-postgres';
 import {drizzle as drizzlePglite} from 'drizzle-orm/pglite';
 import {Pool} from 'pg';
 import {readRuntimeEnv} from '../config/runtime';
-import * as schema from './schema';
+import {schema} from './schema';
 
 export type Database = NodePgDatabase<typeof schema>;
 

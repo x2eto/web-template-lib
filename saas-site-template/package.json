@@ -9,10 +9,12 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --import tsx --test tests/unit/*.test.ts",
+    "test:db": "node --import tsx --test tests/database/*.test.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --env-file-if-exists=.env --import tsx src/db/migrate.ts",
     "db:ping": "node --env-file-if-exists=.env --import tsx src/db/ping.ts",
-    "check": "npm run lint && npm run typecheck && npm test"
+    "worker": "node --env-file-if-exists=.env --import tsx src/worker.ts",
+    "check": "npm run lint && npm run typecheck && npm test && npm run test:db"
   },
   "engines": {
     "node": ">=22.6.0"

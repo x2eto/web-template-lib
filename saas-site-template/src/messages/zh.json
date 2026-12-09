@@ -6,7 +6,83 @@
     "switchLanguage": "切换语言"
   },
   "nav": {
-    "pricing": "价格"
+    "pricing": "价格",
+    "signIn": "登录",
+    "signOut": "退出登录"
+  },
+  "auth": {
+    "errors": {
+      "invalidCredentials": "邮箱或密码不正确。",
+      "userExists": "这个邮箱已经注册过账号。",
+      "generic": "出了点问题，请重试。"
+    },
+    "signIn": {
+      "eyebrow": "账户",
+      "title": "登录",
+      "subtitle": "使用注册时的邮箱和密码。",
+      "email": "邮箱",
+      "password": "密码",
+      "submit": "登录",
+      "forgot": "忘记密码？",
+      "signUpLink": "创建账号",
+      "or": "或使用以下方式",
+      "continueWithGoogle": "Google",
+      "continueWithGithub": "GitHub",
+      "unverified": "请先确认邮箱再登录。",
+      "resend": "重新发送链接"
+    },
+    "signUp": {
+      "eyebrow": "账户",
+      "title": "创建账号",
+      "subtitle": "首次登录前需要确认邮箱。",
+      "name": "姓名",
+      "email": "邮箱",
+      "password": "密码（至少 8 位）",
+      "submit": "创建账号",
+      "haveAccount": "已经有账号？",
+      "signInLink": "登录"
+    },
+    "forgot": {
+      "eyebrow": "账户",
+      "title": "重置密码",
+      "body": "输入邮箱，我们会发送重置链接。",
+      "email": "邮箱",
+      "submit": "发送重置链接",
+      "sentTitle": "请查看邮箱",
+      "sentBody": "如果该邮箱对应账号，重置链接已经发出。",
+      "backToSignIn": "返回登录"
+    },
+    "reset": {
+      "eyebrow": "账户",
+      "title": "设置新密码",
+      "body": "链接只能使用一次，并在一小时后失效。",
+      "password": "新密码",
+      "submit": "保存密码",
+      "successTitle": "密码已更新",
+      "successBody": "现在可以用新密码登录。",
+      "invalidToken": "重置链接缺失或已过期。",
+      "requestNewLink": "重新申请链接",
+      "backToSignIn": "返回登录"
+    },
+    "verify": {
+      "eyebrow": "账户",
+      "title": "确认邮箱",
+      "body": "确认链接已发送到你的邮箱，打开即可激活账号。",
+      "email": "邮箱",
+      "resend": "重新发送链接",
+      "resent": "如果该邮箱仍需确认，新的链接已经发出。"
+    },
+    "account": {
+      "eyebrow": "账户",
+      "title": "你的账户",
+      "subtitle": "当前会话的登录信息。",
+      "name": "姓名",
+      "email": "邮箱",
+      "emailStatus": "邮箱状态",
+      "verified": "已确认",
+      "unverified": "未确认",
+      "signOut": "退出登录"
+    }
   },
   "home": {
     "eyebrow": "订阅或买断",

@@ -6,7 +6,83 @@
     "switchLanguage": "Switch language"
   },
   "nav": {
-    "pricing": "Pricing"
+    "pricing": "Pricing",
+    "signIn": "Sign in",
+    "signOut": "Sign out"
+  },
+  "auth": {
+    "errors": {
+      "invalidCredentials": "Email or password is wrong.",
+      "userExists": "An account with this email already exists.",
+      "generic": "Something went wrong. Try again."
+    },
+    "signIn": {
+      "eyebrow": "Account",
+      "title": "Sign in",
+      "subtitle": "Use the email and password you signed up with.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "forgot": "Forgot password?",
+      "signUpLink": "Create an account",
+      "or": "Or continue with",
+      "continueWithGoogle": "Google",
+      "continueWithGithub": "GitHub",
+      "unverified": "Confirm your email before signing in.",
+      "resend": "Send a new link"
+    },
+    "signUp": {
+      "eyebrow": "Account",
+      "title": "Create an account",
+      "subtitle": "You confirm your email before the first sign-in.",
+      "name": "Name",
+      "email": "Email",
+      "password": "Password (at least 8 characters)",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "signInLink": "Sign in"
+    },
+    "forgot": {
+      "eyebrow": "Account",
+      "title": "Reset your password",
+      "body": "Enter your email and we will send a reset link.",
+      "email": "Email",
+      "submit": "Send reset link",
+      "sentTitle": "Check your inbox",
+      "sentBody": "If an account exists for that address, a reset link is on its way.",
+      "backToSignIn": "Back to sign in"
+    },
+    "reset": {
+      "eyebrow": "Account",
+      "title": "Choose a new password",
+      "body": "The link works once and expires in one hour.",
+      "password": "New password",
+      "submit": "Save password",
+      "successTitle": "Password updated",
+      "successBody": "You can sign in with the new password.",
+      "invalidToken": "This reset link is missing or expired.",
+      "requestNewLink": "Request a new link",
+      "backToSignIn": "Back to sign in"
+    },
+    "verify": {
+      "eyebrow": "Account",
+      "title": "Confirm your email",
+      "body": "We sent a confirmation link to your address. Open it to activate the account.",
+      "email": "Email",
+      "resend": "Send the link again",
+      "resent": "If the address still needs confirmation, a new link is on its way."
+    },
+    "account": {
+      "eyebrow": "Account",
+      "title": "Your account",
+      "subtitle": "Signed-in details for this session.",
+      "name": "Name",
+      "email": "Email",
+      "emailStatus": "Email status",
+      "verified": "Confirmed",
+      "unverified": "Not confirmed",
+      "signOut": "Sign out"
+    }
   },
   "home": {
     "eyebrow": "Subscription or buyout",
