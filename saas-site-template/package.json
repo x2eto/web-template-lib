@@ -13,6 +13,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --env-file-if-exists=.env --import tsx src/db/migrate.ts",
     "db:ping": "node --env-file-if-exists=.env --import tsx src/db/ping.ts",
+    "config:check": "node --env-file-if-exists=.env --import tsx src/config/check.ts",
     "worker": "node --env-file-if-exists=.env --import tsx src/worker.ts",
     "check": "npm run lint && npm run typecheck && npm test && npm run test:db"
   },
