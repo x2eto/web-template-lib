@@ -22,7 +22,7 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      className="inline-flex size-9 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink"
+      className="nav-round inline-flex size-9 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink"
       onClick={() => setTheme(dark ? 'light' : 'dark')}
       disabled={!mounted}
       aria-label={t(dark ? 'lightTheme' : 'darkTheme')}
@@ -53,11 +53,11 @@ export function LanguageSwitcher() {
   }
 
   return (
-    <label className="relative inline-flex size-9 items-center justify-center gap-1 rounded-full border border-line text-ink transition-colors hover:border-ink">
+    <label className="nav-round relative inline-flex size-9 items-center justify-center gap-1 rounded-full border border-line text-ink transition-colors hover:border-ink">
       <Languages size={16} aria-hidden="true" />
       <span className="sr-only">{t('switchLanguage')}</span>
       <select
-        className="absolute size-9 cursor-pointer opacity-0"
+        className="absolute inset-0 cursor-pointer opacity-0"
         value={locale}
         onChange={(event) => changeLanguage(event.target.value as Locale)}
         disabled={pending}

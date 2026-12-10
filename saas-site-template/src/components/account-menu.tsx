@@ -15,7 +15,7 @@ export function AccountMenu() {
     return (
       <Link
         href="/sign-in"
-        className="text-ink-muted transition-colors hover:text-ink"
+        className="nav-link text-ink-muted transition-colors hover:text-ink"
       >
         {t('signIn')}
       </Link>
@@ -23,13 +23,16 @@ export function AccountMenu() {
   }
 
   return (
-    <span className="flex items-center gap-4">
-      <Link href="/account" className="transition-colors hover:text-signal">
+    <span className="nav-account flex items-center gap-4">
+      <Link
+        href="/account"
+        className="nav-link transition-colors hover:text-signal"
+      >
         {data.user.name}
       </Link>
       <button
         type="button"
-        className="text-ink-muted transition-colors hover:text-ink"
+        className="nav-link text-ink-muted transition-colors hover:text-ink"
         onClick={async () => {
           await authClient.signOut();
           router.push('/');

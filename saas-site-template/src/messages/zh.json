@@ -8,7 +8,8 @@
   "nav": {
     "pricing": "价格",
     "signIn": "登录",
-    "signOut": "退出登录"
+    "signOut": "退出登录",
+    "menu": "菜单"
   },
   "auth": {
     "errors": {
