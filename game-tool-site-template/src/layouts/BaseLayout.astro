@@ -27,10 +27,12 @@ const {
 const fullTitle = title === SITE.title ? title : `${title} | ${SITE.brand}`;
 const canonical = new URL(canonicalPath, SITE.url).href;
 const ogImage = new URL('/og.png', SITE.url).href;
+const adsenseId = SITE.adsEnabled ? SITE.adsenseId : '';
+const trackingConfigured = Boolean(SITE.analyticsId || adsenseId);
 ---
 
 <!doctype html>
-<html lang={SITE.lang}>
+<html lang={SITE.lang} data-analytics-id={SITE.analyticsId} data-adsense-id={adsenseId}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -52,12 +54,6 @@ const ogImage = new URL('/og.png', SITE.url).href;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content={SITE.accent} data-accent={SITE.accent} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
     <style is:global set:html={`:root{--accent:${SITE.accent}}`} />
     <script is:inline>
       (() => {
@@ -73,16 +69,6 @@ const ogImage = new URL('/og.png', SITE.url).href;
       })();
     </script>
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />}
-    {SITE.adsenseId && (
-      <script
-        async
-        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseId}`}
-        crossorigin="anonymous"
-      />
-    )}
-    {SITE.analyticsId && (
-      <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.analyticsId}`} />
-    )}
   </head>
   <body id="top">
     <a class="skip-link" href="#main">{COPY.ui.skipLink}</a>
@@ -198,17 +184,157 @@ const ogImage = new URL('/og.png', SITE.url).href;
         </div>
 
         <div class="footer-bottom">
+          <nav class="footer-legal" aria-label="Legal and contact">
+            <a href="/privacy/">Privacy Policy</a>
+            <a href="/terms/">Terms of Service</a>
+            <a href="/refunds/">Refund Policy</a>
+            <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
+            {trackingConfigured && (
+              <button id="privacy-settings" class="privacy-settings" type="button" hidden>Privacy settings</button>
+            )}
+          </nav>
           <span>{COPY.footer.rights(new Date().getFullYear())}</span>
           <span>{COPY.footer.rates}</span>
         </div>
       </div>
     </footer>
 
+    {trackingConfigured && (
+      <aside id="consent-panel" class="consent-panel" role="dialog" aria-labelledby="consent-title" hidden>
+        <h2 id="consent-title">Privacy settings</h2>
+        <p>
+          Optional analytics and advertising run only with your consent. Required features, such as remembering your
+          theme, are always on. Read our <a href="/privacy/">Privacy Policy</a>.
+        </p>
+        <div class="consent-options">
+          {SITE.analyticsId && (
+            <label>
+              <input type="checkbox" id="consent-analytics" />
+              <span><strong>Analytics</strong><small>Helps us understand how the site is used.</small></span>
+            </label>
+          )}
+          {adsenseId && (
+            <label>
+              <input type="checkbox" id="consent-advertising" />
+              <span><strong>Advertising</strong><small>Shows ads and measures their performance.</small></span>
+            </label>
+          )}
+        </div>
+        <div class="consent-actions">
+          <button type="button" class="btn" data-consent="accept">Accept optional</button>
+          <button type="button" class="btn btn-ghost" data-consent="reject">Reject optional</button>
+          <button type="button" class="consent-save" data-consent="save">Save choices</button>
+        </div>
+      </aside>
+    )}
+
     <a class="to-top" href="#top" aria-label="Back to top">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 19V5M5 12l7-7 7 7" />
       </svg>
     </a>
+
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const analyticsId = root.dataset.analyticsId || '';
+        const adsenseId = root.dataset.adsenseId || '';
+        if (!analyticsId && !adsenseId) return;
+
+        const KEY = 'consent-v1';
+        const panel = document.getElementById('consent-panel');
+        const settingsBtn = document.getElementById('privacy-settings');
+        const analyticsBox = document.getElementById('consent-analytics');
+        const adsBox = document.getElementById('consent-advertising');
+        if (!panel || !settingsBtn) return;
+
+        const read = () => {
+          try {
+            const v = JSON.parse(localStorage.getItem(KEY));
+            return v && typeof v.analytics === 'boolean' && typeof v.advertising === 'boolean' ? v : null;
+          } catch {
+            return null;
+          }
+        };
+        const loadScript = (id, src) => {
+          if (document.getElementById(id)) return;
+          const s = document.createElement('script');
+          s.id = id;
+          s.async = true;
+          s.src = src;
+          document.head.appendChild(s);
+        };
+        const clearAnalyticsCookies = () => {
+          document.cookie.split(';').forEach((part) => {
+            const name = part.split('=')[0].trim();
+            if (/^_ga(?:_.+)?$/.test(name)) {
+              document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+            }
+          });
+        };
+        const apply = (choices) => {
+          panel.hidden = true;
+          if (analyticsId && choices.analytics) {
+            loadScript('ga-script', `https://www.googletagmanager.com/gtag/js?id=${analyticsId}`);
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            window.gtag('config', analyticsId);
+          }
+          if (adsenseId && choices.advertising) {
+            loadScript('adsense-script', `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`);
+            const ads = (window.adsbygoogle = window.adsbygoogle || []);
+            document.querySelectorAll('.ad-slot ins.adsbygoogle').forEach(() => ads.push({}));
+          }
+        };
+        const save = (choices, reloadIfNeeded) => {
+          const before = read();
+          try {
+            localStorage.setItem(KEY, JSON.stringify(choices));
+          } catch {}
+          const revoked = before && ((before.analytics && !choices.analytics) || (before.advertising && !choices.advertising));
+          if (reloadIfNeeded && revoked) {
+            if (before.analytics && !choices.analytics) clearAnalyticsCookies();
+            location.reload();
+            return;
+          }
+          apply(choices);
+        };
+        const openPanel = () => {
+          const current = read() || { analytics: false, advertising: false };
+          if (analyticsBox) analyticsBox.checked = current.analytics;
+          if (adsBox) adsBox.checked = current.advertising;
+          panel.hidden = false;
+          const first = analyticsBox || adsBox;
+          if (first) first.focus();
+        };
+
+        settingsBtn.hidden = false;
+        settingsBtn.addEventListener('click', openPanel);
+        panel.addEventListener('click', (event) => {
+          const button = event.target instanceof Element ? event.target.closest('[data-consent]') : null;
+          if (!button) return;
+          const mode = button.dataset.consent;
+          const choices =
+            mode === 'accept'
+              ? { analytics: true, advertising: true }
+              : mode === 'reject'
+                ? { analytics: false, advertising: false }
+                : { analytics: Boolean(analyticsBox?.checked), advertising: Boolean(adsBox?.checked) };
+          save(choices, true);
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && !panel.hidden) {
+            panel.hidden = true;
+            settingsBtn.focus();
+          }
+        });
+
+        const stored = read();
+        if (stored) apply(stored);
+        else openPanel();
+      })();
+    </script>
 
     <script is:inline>
       (() => {

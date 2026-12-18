@@ -9,7 +9,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node --experimental-strip-types --test src/lib/rng.test.ts src/lib/crafting.test.ts src/lib/catalog.test.ts src/data/sample-data.test.ts"
+    "test": "node --experimental-strip-types --test src/lib/rng.test.ts src/lib/crafting.test.ts src/lib/catalog.test.ts src/lib/consent.test.ts src/data/sample-data.test.ts"
   },
   "engines": {
     "node": ">=22.6"

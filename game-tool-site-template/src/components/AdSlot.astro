@@ -1,7 +1,5 @@
 ---
 import { SITE } from '../config/site.config';
-interface Props { format?: 'auto' | 'responsive'; }
-const { format = 'auto' } = Astro.props;
 const showAds = SITE.adsEnabled && Boolean(SITE.adsenseId);
 ---
 
@@ -11,10 +9,8 @@ const showAds = SITE.adsEnabled && Boolean(SITE.adsenseId);
       class="adsbygoogle"
       style="display:block"
       data-ad-client={SITE.adsenseId}
-      data-ad-slot={format === 'auto' ? 'auto' : ''}
       data-ad-format="auto"
       data-full-width-responsive="true"
     />
-    <script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
 )}

@@ -3,6 +3,24 @@
    换品牌色：改 site.config.ts 的 accent，CSS 变量由 BaseLayout 注入
    ============================================================ */
 
+/* Manrope variable font, self-hosted (SIL Open Font License, see /fonts/OFL.txt) */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fonts/manrope-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/fonts/manrope-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   color-scheme: light;
 
@@ -357,6 +375,94 @@ a:hover { text-decoration: underline; }
   border-top: 1px solid var(--border);
   font-size: 12px;
 }
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  margin-right: auto;
+}
+.footer-legal a { color: var(--muted); text-decoration: none; }
+.footer-legal a:hover { color: var(--link); text-decoration: underline; }
+.privacy-settings {
+  padding: 2px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.privacy-settings:hover { color: var(--link); border-color: var(--link); }
+
+/* ---------------- Consent panel (shown only when optional tracking is configured) ---------------- */
+
+.consent-panel {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 100;
+  width: min(420px, calc(100% - 40px));
+  padding: 20px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+}
+.consent-panel[hidden] { display: none; }
+.consent-panel h2 { margin: 0 0 8px; font-size: 17px; }
+.consent-panel p { margin: 0 0 14px; font-size: 13px; line-height: 1.55; color: var(--muted); }
+.consent-panel a { color: var(--link); }
+.consent-options { display: grid; gap: 8px; margin-bottom: 16px; }
+.consent-options label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  cursor: pointer;
+}
+.consent-options input { margin: 3px 0 0; accent-color: var(--accent); }
+.consent-options span { display: grid; gap: 2px; }
+.consent-options strong { font-size: 14px; }
+.consent-options small { font-size: 12px; color: var(--muted); }
+.consent-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.consent-actions .btn { padding: 8px 14px; font-size: 13px; }
+.consent-save {
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--link);
+  font-family: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------------- Legal pages ---------------- */
+
+.legal-notice {
+  margin-top: 8px;
+  padding: 16px 18px;
+  border: 1px solid var(--note-border);
+  border-left-width: 3px;
+  border-radius: 10px;
+  background: var(--note-bg);
+  color: var(--note-strong);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.legal-notice strong { display: block; margin-bottom: 4px; }
+.legal-notice p { margin: 0; }
+.legal-body { max-width: 720px; margin-top: 40px; }
+.legal-section { margin-bottom: 32px; }
+.legal-section h2 { margin: 0 0 8px; font-size: 18px; }
+.legal-section p { max-width: 680px; margin: 0 0 12px; font-size: 14px; line-height: 1.7; color: var(--muted); }
 
 /* ---------------- Floating back-to-top ---------------- */
 
