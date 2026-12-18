@@ -214,7 +214,20 @@
     "resources": "进一步了解",
     "note": "{brand} 是虚构产品，用于展示可复用的产品网站模板。",
     "copyright": "© {year} {brand} · 示例品牌",
-    "backTop": "返回顶部"
+    "backTop": "返回顶部",
+    "legal": "法律信息",
+    "privacy": "隐私政策",
+    "terms": "服务条款",
+    "refunds": "退款政策"
+  },
+  "legal": {
+    "eyebrow": "法律信息",
+    "noticeTitle": "本页为示例草稿。",
+    "noticeBody": "本页是网站模板的一部分，不构成法律意见。上线前请将运营者信息、联系方式、法律依据、保存期限和适用法律替换为针对实际网站审核过的内容。",
+    "operator": "运营者",
+    "address": "地址",
+    "contact": "联系方式",
+    "updated": "最近更新于"
   },
   "notFound": {
     "eyebrow": "404 · 暂时绕个小弯",

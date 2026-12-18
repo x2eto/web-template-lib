@@ -6,6 +6,14 @@ export const site = {
     download: process.env.NEXT_PUBLIC_DOWNLOAD_URL || '',
     contact: process.env.NEXT_PUBLIC_CONTACT_URL || '',
   },
+  // Example operator details: replace them with the real operator before launch.
+  supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'support@example.com',
+  legal: {
+    operatorName: 'Relay Example Studio',
+    address: '123 Example Street, Sample City 00000, Exampleland',
+    jurisdiction: 'the laws of Exampleland',
+    updatedAt: '2026-12-18',
+  },
 } as const;
 
 export function getExternalLinks() {

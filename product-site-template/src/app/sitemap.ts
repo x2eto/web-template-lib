@@ -10,6 +10,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     '/',
     '/get-started',
+    '/privacy',
+    '/terms',
+    '/refunds',
     ...collectionKeys.flatMap((key) => [
       `/${key}`,
       ...catalog[key].entries.map((entry) => `/${key}/${entry.slug}`),

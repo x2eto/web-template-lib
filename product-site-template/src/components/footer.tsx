@@ -35,6 +35,13 @@ export async function Footer() {
               <ArrowUp size={13} />
             </a>
           </div>
+          <div className="footer-column">
+            <h2>{t('legal')}</h2>
+            <Link href="/privacy">{t('privacy')}</Link>
+            <Link href="/terms">{t('terms')}</Link>
+            <Link href="/refunds">{t('refunds')}</Link>
+            <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>
+          </div>
         </div>
         <div className="footer-bottom">
           <span>

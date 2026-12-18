@@ -214,7 +214,20 @@
     "resources": "A closer look",
     "note": "{brand} is a fictional product. Built as a reusable website template.",
     "copyright": "© {year} {brand}. Example brand.",
-    "backTop": "Back to top"
+    "backTop": "Back to top",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "refunds": "Refund Policy"
+  },
+  "legal": {
+    "eyebrow": "Legal",
+    "noticeTitle": "This page is an example draft.",
+    "noticeBody": "It is part of the website template and is not legal advice. Before publishing, replace the operator details, contact address, legal bases, retention periods and governing law with information reviewed for the real site.",
+    "operator": "Operator",
+    "address": "Address",
+    "contact": "Contact",
+    "updated": "Last updated"
   },
   "notFound": {
     "eyebrow": "404 · A small detour",
