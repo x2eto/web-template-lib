@@ -3,7 +3,7 @@ import {site} from '@/config/site';
 import {routing} from '@/i18n/routing';
 import {localizedPath} from '@/lib/metadata';
 
-const paths = ['/', '/pricing'];
+const paths = ['/', '/pricing', '/privacy', '/terms', '/refunds'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return paths.flatMap((path) =>

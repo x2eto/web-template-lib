@@ -107,6 +107,21 @@ export function SignInForm({
         </Link>
       </div>
 
+      <p className="text-xs leading-relaxed text-ink-muted">
+        {t.rich('notice', {
+          terms: (chunks) => (
+            <Link href="/terms" className="underline">
+              {chunks}
+            </Link>
+          ),
+          privacy: (chunks) => (
+            <Link href="/privacy" className="underline">
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
+
       {google || github ? (
         <div className="space-y-3 border-t border-line pt-6">
           <p className="eyebrow">{t('or')}</p>

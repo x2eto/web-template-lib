@@ -9,6 +9,7 @@ import {findCustomerId, listOrders} from '@/commerce/orders';
 import {listSubscriptions} from '@/commerce/subscriptions';
 import {entitlementKeys, getOffer} from '@/config/offers';
 import {getCapabilityStatus, readRuntimeEnv} from '@/config/runtime';
+import {site} from '@/config/site';
 import {Link} from '@/i18n/navigation';
 import type {Locale} from '@/i18n/routing';
 import {entitlementLabelKey} from '@/lib/entitlement-labels';
@@ -243,6 +244,26 @@ export default async function AccountPage({
               </ul>
             </div>
           )}
+        </section>
+
+        <section>
+          <h2 className="font-display text-xl font-medium">
+            {t('privacyTitle')}
+          </h2>
+          <p className="panel mt-4 p-6 text-sm leading-relaxed text-ink-muted">
+            {t.rich('privacyBody', {
+              email: (chunks) => (
+                <a className="underline" href={`mailto:${site.supportEmail}`}>
+                  {chunks}
+                </a>
+              ),
+              privacy: (chunks) => (
+                <Link href="/privacy" className="underline">
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </p>
         </section>
       </div>
 

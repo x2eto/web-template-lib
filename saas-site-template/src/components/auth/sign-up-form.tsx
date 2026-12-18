@@ -13,11 +13,13 @@ export function SignUpForm() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [agreed, setAgreed] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault();
+    if (!agreed || pending) return;
     setPending(true);
     setError(null);
 
@@ -84,11 +86,35 @@ export function SignUpForm() {
             onChange={(event) => setPassword(event.target.value)}
           />
         </label>
+        <label className="flex items-start gap-3 text-sm text-ink-muted">
+          <input
+            type="checkbox"
+            name="terms"
+            className="mt-1 accent-ink"
+            checked={agreed}
+            required
+            onChange={(event) => setAgreed(event.target.checked)}
+          />
+          <span>
+            {t.rich('agree', {
+              terms: (chunks) => (
+                <Link href="/terms" className="underline">
+                  {chunks}
+                </Link>
+              ),
+              privacy: (chunks) => (
+                <Link href="/privacy" className="underline">
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </span>
+        </label>
         {error ? <p className="form-error">{error}</p> : null}
         <button
           type="submit"
           className="btn btn-primary w-full justify-center"
-          disabled={pending}
+          disabled={pending || !agreed}
         >
           {t('submit')}
         </button>

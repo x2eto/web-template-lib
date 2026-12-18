@@ -30,7 +30,8 @@
       "continueWithGoogle": "Google",
       "continueWithGithub": "GitHub",
       "unverified": "Confirm your email before signing in.",
-      "resend": "Send a new link"
+      "resend": "Send a new link",
+      "notice": "Signing in means you accept the <terms>Terms of Service</terms>. The <privacy>Privacy Policy</privacy> explains how account data is handled."
     },
     "signUp": {
       "eyebrow": "Account",
@@ -41,7 +42,8 @@
       "password": "Password (at least 8 characters)",
       "submit": "Create account",
       "haveAccount": "Already have an account?",
-      "signInLink": "Sign in"
+      "signInLink": "Sign in",
+      "agree": "I agree to the <terms>Terms of Service</terms> and have read the <privacy>Privacy Policy</privacy>."
     },
     "forgot": {
       "eyebrow": "Account",
@@ -113,6 +115,8 @@
       "billingFailed": "Billing could not be opened. Try again in a moment.",
       "billingUnavailable": "Billing is not available on this deployment.",
       "noBillingProfile": "No billing profile yet. It appears after your first payment.",
+      "privacyTitle": "Your data",
+      "privacyBody": "To ask for access, a copy, correction or deletion of your account data, <email>email us</email>. We may ask you to confirm your identity. See the <privacy>Privacy Policy</privacy>.",
       "ordersTitle": "Orders",
       "ordersHead": "Offer",
       "ordersStatus": "Status",
@@ -181,7 +185,9 @@
     "checkoutPending": "Opening checkout…",
     "checkoutFailed": "Checkout could not be started. Try again in a moment.",
     "checkoutSignIn": "Sign in to buy.",
-    "checkoutSignInLink": "Sign in"
+    "checkoutSignInLink": "Sign in",
+    "checkoutNotice": "Continuing means you accept the <terms>Terms of Service</terms> and the <refunds>Refund Policy</refunds>.",
+    "renewalNotice": "Subscriptions renew automatically until you cancel them from your account's billing page. Cancelling stops the next renewal and does not refund periods that have started. See the <refunds>Refund Policy</refunds> for refund conditions and your statutory rights."
   },
   "grants": {
     "labels": {
@@ -196,7 +202,20 @@
     }
   },
   "footer": {
-    "rights": "© {year} {name}. Replace this placeholder brand before launch."
+    "rights": "© {year} {name}. Replace this placeholder brand before launch.",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "refunds": "Refund Policy"
+  },
+  "legal": {
+    "eyebrow": "Legal",
+    "noticeTitle": "This page is an example draft.",
+    "noticeBody": "It is part of the website template and is not legal advice. Before publishing, replace the operator details, contact address, retention periods, refund window and governing law with information reviewed for the real service.",
+    "operator": "Operator",
+    "address": "Address",
+    "contact": "Contact",
+    "updated": "Last updated"
   },
   "notFound": {
     "title": "This page does not exist",

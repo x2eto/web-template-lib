@@ -42,6 +42,20 @@ export function CheckoutButton({offerId}: {offerId: string}) {
       >
         {pending ? t('checkoutPending') : t('checkout')}
       </button>
+      <p className="text-xs leading-relaxed text-ink-muted">
+        {t.rich('checkoutNotice', {
+          terms: (chunks) => (
+            <Link href="/terms" className="underline">
+              {chunks}
+            </Link>
+          ),
+          refunds: (chunks) => (
+            <Link href="/refunds" className="underline">
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
       {error ? (
         <p className="form-error">
           {error}{' '}

@@ -5,6 +5,7 @@ import {GrantList} from '@/components/grant-list';
 import {offers} from '@/config/offers';
 import {getCapabilityStatus} from '@/config/runtime';
 import type {Locale} from '@/i18n/routing';
+import {Link} from '@/i18n/navigation';
 import {formatPrice} from '@/lib/format';
 import {pageMetadata} from '@/lib/metadata';
 
@@ -82,6 +83,16 @@ export default async function PricingPage({
           </article>
         ))}
       </div>
+
+      <p className="mt-8 max-w-2xl text-sm leading-relaxed text-ink-muted">
+        {t.rich('renewalNotice', {
+          refunds: (chunks) => (
+            <Link href="/refunds" className="underline">
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
 
       {!payment.ready ? (
         <p className="panel mt-8 p-6 text-sm text-ink-muted">

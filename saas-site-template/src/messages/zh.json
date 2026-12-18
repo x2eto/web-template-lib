@@ -30,7 +30,8 @@
       "continueWithGoogle": "Google",
       "continueWithGithub": "GitHub",
       "unverified": "请先确认邮箱再登录。",
-      "resend": "重新发送链接"
+      "resend": "重新发送链接",
+      "notice": "登录即表示你接受<terms>服务条款</terms>。<privacy>隐私政策</privacy>说明了账号数据的处理方式。"
     },
     "signUp": {
       "eyebrow": "账户",
@@ -41,7 +42,8 @@
       "password": "密码（至少 8 位）",
       "submit": "创建账号",
       "haveAccount": "已经有账号？",
-      "signInLink": "登录"
+      "signInLink": "登录",
+      "agree": "我同意<terms>服务条款</terms>，并已阅读<privacy>隐私政策</privacy>。"
     },
     "forgot": {
       "eyebrow": "账户",
@@ -113,6 +115,8 @@
       "billingFailed": "无法打开账单页，请稍后再试。",
       "billingUnavailable": "当前部署未开启账单管理。",
       "noBillingProfile": "还没有账单档案，完成首次支付后才会出现。",
+      "privacyTitle": "你的数据",
+      "privacyBody": "如需申请访问、复制、更正或删除你的账号数据，请<email>给我们发邮件</email>。我们可能需要你确认身份。详见<privacy>隐私政策</privacy>。",
       "ordersTitle": "订单",
       "ordersHead": "方案",
       "ordersStatus": "状态",
@@ -181,7 +185,9 @@
     "checkoutPending": "正在打开结账…",
     "checkoutFailed": "无法发起结账，请稍后再试。",
     "checkoutSignIn": "请先登录后再购买。",
-    "checkoutSignInLink": "去登录"
+    "checkoutSignInLink": "去登录",
+    "checkoutNotice": "继续即表示你接受<terms>服务条款</terms>和<refunds>退款政策</refunds>。",
+    "renewalNotice": "订阅会自动续订，直到你在账号的账单页面取消。取消后会停止下一次续订，已开始的周期不予退款。退款条件及你的法定权利见<refunds>退款政策</refunds>。"
   },
   "grants": {
     "labels": {
@@ -196,7 +202,20 @@
     }
   },
   "footer": {
-    "rights": "© {year} {name}。上线前请替换这个占位品牌。"
+    "rights": "© {year} {name}。上线前请替换这个占位品牌。",
+    "legal": "法律信息",
+    "privacy": "隐私政策",
+    "terms": "服务条款",
+    "refunds": "退款政策"
+  },
+  "legal": {
+    "eyebrow": "法律信息",
+    "noticeTitle": "本页为示例草稿。",
+    "noticeBody": "本页是网站模板的一部分，不构成法律意见。上线前请将运营者信息、联系方式、保存期限、退款期限和适用法律替换为针对实际服务审核过的内容。",
+    "operator": "运营者",
+    "address": "地址",
+    "contact": "联系方式",
+    "updated": "最近更新于"
   },
   "notFound": {
     "title": "页面不存在",
